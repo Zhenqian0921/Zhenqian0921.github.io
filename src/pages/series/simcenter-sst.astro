@@ -1,0 +1,45 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const page = await getEntry('pages', 'series-sst');
+if (!page) throw new Error('Missing src/content/pages/series-sst.md');
+const { Content, headings } = await render(page);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title="Simcenter 3D SST 专栏总览" description={page.data.description} showProgress={true}>
+  <header class="article-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>SST 第一期专栏</span>
+      </nav>
+      <div class="article-ep-pill">专栏导航 · 第一期（6 篇已全量上线）</div>
+      <h1 class="article-title">{page.data.title}</h1>
+      {page.data.subtitle && <p class="article-subtitle">{page.data.subtitle}</p>}
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-main">
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    <aside class="toc-sidebar" aria-label="目录">
+      <div class="toc-title">本页导航</div>
+      <ul class="toc-list">
+        {
+          tocHeadings.map((h) => (
+            <li class={`toc-item depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

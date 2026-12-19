@@ -1,0 +1,56 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const page = await getEntry('pages', 'glossary');
+if (!page) throw new Error('Missing src/content/pages/glossary.md');
+const { Content, headings } = await render(page);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title="统一术语表" description={page.data.description} showProgress={true}>
+  <header class="article-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>统一术语表</span>
+      </nav>
+      <div class="article-ep-pill">SST 中英术语基准 · 实时检索</div>
+      <h1 class="article-title">{page.data.title}</h1>
+      {page.data.subtitle && <p class="article-subtitle">{page.data.subtitle}</p>}
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-main">
+      <div class="glossary-filter-bar">
+        <input
+          type="search"
+          id="glossary-filter-input"
+          class="glossary-filter-input"
+          placeholder="实时筛选中英文术语或缩写（例如：View Factor、角系数、MLI、CCHP、STOP、ROM）..."
+          autocomplete="off"
+        />
+        <span class="glossary-filter-count" id="glossary-filter-count">加载中…</span>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    <aside class="toc-sidebar" aria-label="目录">
+      <div class="toc-title">术语分类</div>
+      <ul class="toc-list">
+        {
+          tocHeadings.map((h) => (
+            <li class={`toc-item depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

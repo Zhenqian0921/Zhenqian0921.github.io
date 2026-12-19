@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="关于本站" description={`关于 ${SITE.author} 与 ${SITE.fullTitle}`}>
+  <header class="article-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>关于</span>
+      </nav>
+      <h1 class="article-title">关于 {SITE.title}</h1>
+      <p class="article-subtitle">{SITE.enTitle} · 记录航天热控、轨道仿真与多物理场 CAE 工程笔记</p>
+    </div>
+  </header>
+
+  <div class="container" style="padding: 36px 24px 64px; max-width: 860px;">
+    <article class="article-main">
+      <div class="prose">
+        <h2>作者与站点定位</h2>
+        <p>
+          你好，我是 <strong>{SITE.author}</strong>。本站定位为面向航天热控工程师、商业航天研发团队与 CAE 仿真爱好者的个人技术博客，重点沉淀以下方向的一手工程笔记：
+        </p>
+        <ul>
+          <li><strong>空间系统热分析（SST / TMG）</strong>：轨道外热流、GPU 光追辐射、MLI/热管组件建模、热耦合与热平衡试验（TBT）修正；</li>
+          <li><strong>多物理场与系统级协同</strong>：光机热集成分析（STOP）、1D/3D 热-流体联合仿真（Simcenter Amesim + 3D Thermal）、热降阶模型（ROM）；</li>
+          <li><strong>CAE 自动化与 AI4Sci</strong>：NXOpen Python 批量前后处理、参数化仿真脚本、物理一致性代理模型与开源工程工具链。</li>
+        </ul>
+
+        <h2>写作原则与版权声明</h2>
+        <p>
+          本站深度专栏遵循<strong>「主篇精译 + 多源互证 + 工程评注」</strong>体例：所有案例数据、求解器行为与官方图示均明确标注原始出处与核验边界，编者工程延伸部分亦显式区分，供国内航天热控同行学习与工程查证。
+        </p>
+
+        <h2>技术栈与开源地址</h2>
+        <ul>
+          <li>站点框架：<strong>Astro 5</strong> 静态站点 + KaTeX 数学公式 + Mermaid 交互流程图 + 本地中文全文搜索 + 高清大图灯箱缩放</li>
+          <li>托管部署：GitHub Pages + GitHub Actions 自动构建发布</li>
+          <li>GitHub 主页：<a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">{SITE.githubUrl}</a></li>
+          <li>RSS 订阅：<a href="/rss.xml">/rss.xml</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
