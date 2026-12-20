@@ -8,13 +8,14 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { href: '/', label: 'WRITING' },
-  { href: '/series/simcenter-sst/', label: 'SERIES' },
-  { href: '/about/', label: 'ABOUT' },
+  { href: '/archive/', label: '文章' },
+  { href: '/series/', label: '专栏' },
+  { href: '/projects/', label: '项目' },
+  { href: '/about/', label: '关于' },
 ];
 
 function isActive(href: string, path: string): boolean {
-  if (href === '/') return path === '/' || path === '' || path.startsWith('/posts/');
+  if (href === '/archive/') return path === '/archive/' || path === '/tags/' || path.startsWith('/posts/');
   return path.startsWith(href);
 }
 ---
@@ -47,7 +48,7 @@ function isActive(href: string, path: string): boolean {
             aria-label="站内搜索"
             title="搜索 (Ctrl+K)"
           >
-            <span>SEARCH</span>
+            <span>搜索</span>
           </button>
 
           <button

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Entries from '../components/Entries.astro';
+import { library } from '../lib/library';
+const {posts}=await library();
+const year=(p:typeof posts[number])=>p.data.pubDate.getUTCFullYear();
+---
+<BaseLayout title="文章归档"><div class="shell notebook">
+<h1>文章归档</h1><a href="/tags/">按标签浏览 →</a>
+{Array.from(new Set(posts.map(year))).map(y=><section><h2>{y} 年</h2><Entries posts={posts.filter(p=>year(p)===y)}/></section>)}
+</div></BaseLayout>

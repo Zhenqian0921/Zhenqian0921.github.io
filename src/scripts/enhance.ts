@@ -114,11 +114,15 @@ function setupReadingProgress() {
   if (!bar) return;
   const update = () => {
     const doc = document.documentElement;
-    const total = doc.scrollHeight - doc.clientHeight;
+    const body = document.querySelector('article.prose');
+    const end = body ? body.getBoundingClientRect().bottom + window.scrollY : doc.scrollHeight;
+    const total = end - doc.clientHeight;
     const pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
     bar.style.width = `${pct}%`;
   };
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
   update();
 }
 
@@ -249,42 +253,80 @@ function setupLightbox() {
 }
 
 function setupTocScrollSpy() {
-  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.chiri-toc a[href^="#"]'));
-  if (!tocLinks.length) return;
-
-  const headingEls = tocLinks
-    .map((a) => {
-      const id = decodeURIComponent(a.getAttribute('href')?.replace(/^#/, '') || '');
-      return id ? document.getElementById(id) : null;
-    })
-    .filter((el): el is HTMLElement => Boolean(el));
-
-  if (!headingEls.length) return;
-
-  const linkById = new Map<string, HTMLAnchorElement>();
-  tocLinks.forEach((a) => {
-    const id = decodeURIComponent(a.getAttribute('href')?.replace(/^#/, '') || '');
-    if (id) linkById.set(id, a);
-  });
-
-  const setActive = (id: string) => {
-    tocLinks.forEach((a) => a.classList.remove('active'));
-    linkById.get(id)?.classList.add('active');
-  };
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length > 0) {
-        setActive(visible[0].target.id);
+  const article=document.querySelector<HTMLElement>('article.prose');
+  if (!article) return;
+  const headings=Array.from(article.querySelectorAll<HTMLElement>('h2[id],h3[id]'));
+  const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('.chiri-toc a,.mobile-toc a'));
+  const menu=document.querySelector<HTMLDetailsElement>('.mobile-toc');
+  for (const h of headings) {
+    const a=document.createElement('a');
+    a.href='#'+encodeURIComponent(h.id);
+    a.className='permalink';
+    a.setAttribute('aria-label','章节链接 '+h.textContent);
+    a.textContent='#';
+    h.append(a);
+  }
+  links.forEach(a=>a.addEventListener('click',()=>{ if(menu) menu.open=false; }));
+  if(menu) {
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') menu.open=false; });
+    document.addEventListener('click',e=>{ if(!menu.contains(e.target as Node)) menu.open=false; });
+  }
+  const remember=article.id==='reading';
+  const key='reading:'+location.pathname;
+  if (remember && article.dataset.aliases) {
+    const aliases=JSON.parse(article.dataset.aliases);
+    const followAlias=()=>{
+      let hash='';
+      try {hash=decodeURIComponent(location.hash.slice(1));} catch {return;}
+      if (!Object.hasOwn(aliases,hash)) return;
+      const target=document.getElementById(aliases[hash]);
+      if(target){
+        history.replaceState(history.state,'','#'+encodeURIComponent(target.id));
+        target.scrollIntoView();
       }
-    },
-    { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
-  );
-
-  headingEls.forEach((el) => observer.observe(el));
+    };
+    followAlias();
+    window.addEventListener('hashchange',followAlias);
+  }
+  if(remember && !location.hash) {
+    try {
+      const saved=localStorage.getItem(key);
+      const section=saved && document.getElementById(saved);
+      if(section && article.contains(section)){
+        const resume=document.createElement('a');
+        resume.className='resume';
+        resume.href='#'+encodeURIComponent(section.id);
+        resume.textContent='继续阅读 · '+section.firstChild?.textContent;
+        document.querySelector('.article-header')?.append(resume);
+      }
+    } catch {}
+  }
+  let current='';
+  function update(){
+    const id=headings.filter(h=>h.getBoundingClientRect().top<=100).pop()?.id??'';
+    if(current===id) return;
+    current=id;
+    links.forEach(a=>{
+      const on=decodeURIComponent(a.hash.slice(1))===id;
+      a.classList.toggle('active',on);
+      if(on) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+    if(remember) try {
+      if(id) localStorage.setItem(key,id);
+      else localStorage.removeItem(key);
+    } catch {}
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  update();
+  const cite=document.getElementById('cite');
+  if(cite && navigator.clipboard){
+    cite.hidden=false;
+    cite.onclick=async()=>{
+      try {await navigator.clipboard.writeText(document.getElementById('citation')!.innerText);cite.textContent='已复制';}
+      catch {cite.textContent='请手动选择引用文字';}
+    };
+  }
 }
 
 function setupSearch() {
@@ -316,7 +358,7 @@ function setupSearch() {
     const trimmed = q.trim().toLowerCase();
     if (!trimmed) {
       resultsEl.innerHTML =
-        '<div class="search-empty">输入关键词即时检索全部 6 篇深度文章与统一术语表</div>';
+        '<div class="search-empty">搜索文章、章节与术语</div>';
       return;
     }
 
@@ -330,6 +372,7 @@ function setupSearch() {
         let score = 0;
         for (const t of terms) {
           if (hayTitle.includes(t)) score += 10;
+          if (item.excerpt.toLowerCase().includes(t) && !item.url.includes('#')) score += 3;
           if (hayTags.includes(t)) score += 7;
           if (hayHeadings.includes(t)) score += 5;
           if (hayBody.includes(t)) score += 2;
@@ -362,7 +405,10 @@ function setupSearch() {
       .join('');
   };
 
+  let previous: HTMLElement | null=null;
   const open = async () => {
+    previous=document.activeElement as HTMLElement;
+
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
     input.focus();
@@ -373,7 +419,15 @@ function setupSearch() {
   const close = () => {
     backdrop.classList.remove('open');
     document.body.style.overflow = '';
+    previous?.focus({preventScroll:true});
   };
+  resultsEl.addEventListener('click',e=>{if((e.target as Element).closest('a')) close();});
+  backdrop.addEventListener('keydown',e=>{
+    if(e.key!=='Tab') return;
+    const last=Array.from(backdrop.querySelectorAll<HTMLElement>('button,a')).pop()??input;
+    if(e.shiftKey && document.activeElement===input){e.preventDefault();last.focus();}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();input.focus();}
+  });
 
   openBtn?.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);

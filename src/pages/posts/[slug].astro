@@ -1,52 +1,33 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { library, tagUrl } from '../../lib/library';
+import legacy from '../../config/legacy-headings.json';
+import Outline from '../../components/Outline.astro';
+import Entries from '../../components/Entries.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).sort((a, b) => {
-    const dateDiff = a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
-    if (dateDiff !== 0) return dateDiff;
-    return (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0);
+  const {posts, collections} = await library();
+  return posts.map(post => {
+    const group = collections.find(g=>g.id===post.data.seriesId);
+    const members = group?.members ?? posts.filter(p=>!p.data.seriesId).reverse();
+    const index = members.indexOf(post);
+    const related = post.data.related.map(id=>posts.find(p=>p.id===id)!);
+    return {params:{slug:post.id}, props:{
+      post, group, related, prevPost:members[index-1], nextPost:members[index+1]
+    }};
   });
-  return posts.map((post, index) => ({
-    params: { slug: post.id },
-    props: {
-      post,
-      prevPost: index > 0 ? posts[index - 1] : null,
-      nextPost: index < posts.length - 1 ? posts[index + 1] : null,
-    },
-  }));
 }
-
-const { post, prevPost, nextPost } = Astro.props;
+const { post, group, related, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const dateStr = post.data.pubDate.toISOString().slice(0, 10);
-const hasSeries = Boolean(post.data.series && post.data.seriesOrder);
+const hasSeries = Boolean(group);
 const epNum = post.data.seriesOrder ? String(post.data.seriesOrder).padStart(2, '0') : '';
-const epTotal = post.data.seriesTotal ? String(post.data.seriesTotal).padStart(2, '0') : '';
+const epTotal = group ? String(group.members.length).padStart(2, '0') : '';
 ---
 
 <BaseLayout title={post.data.shortTitle || post.data.title} description={post.data.description} showProgress={true}>
-  {
-    tocHeadings.length > 0 && (
-      <aside class="chiri-toc" aria-label="文章目录">
-        <div class="chiri-toc-head">{hasSeries ? `OUTLINE // EP.${epNum}` : 'OUTLINE'}</div>
-        <ul class="chiri-toc-list">
-          <li class="chiri-toc-item depth-2">
-            <a href="#">↑ TOP</a>
-          </li>
-          {tocHeadings.map((h) => (
-            <li class={`chiri-toc-item depth-${h.depth}`}>
-              <a href={`#${h.slug}`} title={h.text}>{h.text}</a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )
-  }
-
   <div class="shell">
     <header class="article-header">
       <a class="article-back" href="/">← INDEX</a>
@@ -54,7 +35,7 @@ const epTotal = post.data.seriesTotal ? String(post.data.seriesTotal).padStart(2
       {
         hasSeries && (
           <div class="article-ep-line mono-label">
-            <span>{post.data.series}</span>
+            <a href={group?.url}>{group?.title}</a>
             <span>//</span>
             <span>EPISODE {epNum}{epTotal ? ` OF ${epTotal}` : ''}</span>
           </div>
@@ -67,7 +48,7 @@ const epTotal = post.data.seriesTotal ? String(post.data.seriesTotal).padStart(2
       <div class="article-meta-bar">
         <span>{SITE.author.toUpperCase()}</span>
         <span>{dateStr}</span>
-        {post.data.wordCount && <span>{post.data.wordCount.toLocaleString()} WORDS</span>}
+        {post.data.revisions.length>0 && <span>修订于 {post.data.revisions[0].date.toISOString().slice(0,10)}</span>}
         {post.data.readingMinutes && <span>{post.data.readingMinutes} MIN READ</span>}
         {post.data.figureCount ? <span>{String(post.data.figureCount).padStart(2, '0')} FIGURES</span> : null}
       </div>
@@ -75,36 +56,35 @@ const epTotal = post.data.seriesTotal ? String(post.data.seriesTotal).padStart(2
       {
         post.data.tags.length > 0 && (
           <div class="tag-row">
-            {post.data.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
+            {post.data.tags.map((tag) => <a class="tag-chip" href={tagUrl(tag)}>{tag}</a>)}
           </div>
         )
       }
     </header>
 
-    {
-      tocHeadings.length > 0 && (
-        <details class="mobile-toc">
-          <summary>OUTLINE ({tocHeadings.length} SECTIONS)</summary>
-          <ul>
-            {tocHeadings.map((h) => (
-              <li style={h.depth === 3 ? 'padding-left: 1rem;' : ''}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )
-    }
-
-    <article class="prose">
+    <Outline headings={headings} label={hasSeries ? '目录 / '+epNum : '目录'}/>
+    <article class="prose" id="reading" data-aliases={JSON.stringify(legacy[post.id as keyof typeof legacy] ?? {})}>
       <Content />
     </article>
 
+    <div class="afterword">
+      {post.data.attachments.length>0 && <section><h2>实验附件</h2><div class="tag-row">
+        {post.data.attachments.map(a=><a href={a.file} class="tag-chip" download>{a.label} ↓</a>)}
+      </div></section>}
+      <section><h2>引用本文</h2>
+        <p id="citation">{SITE.author}，《{post.data.title}》，{dateStr}。<a href={Astro.url.pathname}>{new URL(Astro.url.pathname,SITE.url).href}</a></p>
+        <button class="tag-chip" id="cite" hidden>复制引用</button>
+      </section>
+      {post.data.revisions.length>0 && <details><summary>修订记录</summary>
+        {post.data.revisions.map(r=><p>{r.date.toISOString().slice(0,10)} · {r.note}</p>)}
+      </details>}
+      {related.length>0 && <section><h2>延伸阅读</h2><Entries posts={related}/></section>}
+    </div>
     <nav class="series-nav" aria-label="上下篇导航">
       {
         prevPost ? (
           <a class="series-nav-link prev" href={`/posts/${prevPost.id}/`}>
-            <span class="series-nav-dir">← PREV</span>
+            <span class="series-nav-dir">← 上一篇</span>
             <span class="series-nav-title">{prevPost.data.shortTitle || prevPost.data.title}</span>
           </a>
         ) : (
@@ -117,13 +97,13 @@ const epTotal = post.data.seriesTotal ? String(post.data.seriesTotal).padStart(2
       {
         nextPost ? (
           <a class="series-nav-link next" href={`/posts/${nextPost.id}/`}>
-            <span class="series-nav-dir">NEXT →</span>
+            <span class="series-nav-dir">下一篇 →</span>
             <span class="series-nav-title">{nextPost.data.shortTitle || nextPost.data.title}</span>
           </a>
         ) : (
-          <a class="series-nav-link next" href="/about/">
-            <span class="series-nav-dir">ABOUT →</span>
-            <span class="series-nav-title">关于 {SITE.author}</span>
+          <a class="series-nav-link next" href={group?.url ?? "/archive/"}>
+            <span class="series-nav-dir">INDEX →</span>
+            <span class="series-nav-title">{group ? "返回专栏目录" : "返回文章归档"}</span>
           </a>
         )
       }

@@ -1,11 +1,11 @@
 ---
 title: "Simcenter 3D Space Systems Thermal（SST）专栏统一术语表与译注体例规范"
-subtitle: "14 项强制基准术语 + 47 条分类核心词条 + 27 条缩略语与译注体例规范"
+subtitle: "查找中英术语、常用缩写和本专栏的译法约定。"
 description: "Simcenter 3D Space Systems Thermal（SST）与航天热控中英术语统一对照表与工程翻译规范。"
 updatedDate: 2026-12-20
 wordCount: 3780
 ---
-> 本文件为《Simcenter 3D Space Systems Thermal 深度译注专栏（第一期 · 6 篇）》的唯一权威术语基准与翻译体例指南。专栏全系列 6 篇正文、图表标注及衍生版本均应严格遵守本表约定，以确保跨篇术语一致、语义准确且贴合国内航天热控工程惯例。
+> 本表汇总了 [SST 专栏](/series/simcenter-sst/)使用的中英文术语。可以用英文缩写或中文名称筛选，再对照具体语境查看译法。
 
 ---
 

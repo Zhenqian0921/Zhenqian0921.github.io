@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Entries from '../components/Entries.astro';
+import {library, tagUrl} from '../lib/library';
+const {posts}=await library();
+const tags=[...new Set(posts.flatMap(p=>p.data.tags))].sort((a,b)=>a.localeCompare(b,'zh'));
+---
+<BaseLayout title="标签"><div class="shell notebook"><h1 id="all">标签索引</h1>
+<nav class="tag-row" aria-label="标签">{tags.map(t=><a class="tag-chip" href={tagUrl(t)}>{t}</a>)}</nav>
+{tags.map(t=><section id={t}><h2>{t} <a href="#all" aria-label="返回标签索引">↑</a></h2><Entries posts={posts.filter(p=>p.data.tags.includes(t))}/></section>)}
+</div></BaseLayout>

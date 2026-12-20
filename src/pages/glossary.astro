@@ -5,26 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const page = await getEntry('pages', 'glossary');
 if (!page) throw new Error('Missing src/content/pages/glossary.md');
 const { Content, headings } = await render(page);
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+import Outline from '../components/Outline.astro';
 ---
 
 <BaseLayout title="统一术语表" description={page.data.description} showProgress={true}>
-  {
-    tocHeadings.length > 0 && (
-      <aside class="chiri-toc" aria-label="术语分类">
-        <div class="chiri-toc-head">GLOSSARY // INDEX</div>
-        <ul class="chiri-toc-list">
-          <li class="chiri-toc-item depth-2"><a href="#">↑ TOP</a></li>
-          {tocHeadings.map((h) => (
-            <li class={`chiri-toc-item depth-${h.depth}`}>
-              <a href={`#${h.slug}`} title={h.text}>{h.text}</a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )
-  }
-
   <div class="shell">
     <header class="article-header">
       <a class="article-back" href="/">← INDEX</a>
@@ -47,6 +31,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       <span class="glossary-filter-count" id="glossary-filter-count">...</span>
     </div>
 
+    <Outline headings={headings} label="术语分类"/>
     <article class="prose">
       <Content />
     </article>

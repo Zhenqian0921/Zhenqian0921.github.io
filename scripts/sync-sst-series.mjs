@@ -161,9 +161,9 @@ function main() {
     process.exit(1);
   }
 
-  const publicImagesDir = path.join(BLOG_ROOT, 'public', 'images', 'sst-series');
-  const postsOutDir = path.join(BLOG_ROOT, 'src', 'content', 'posts');
-  const pagesOutDir = path.join(BLOG_ROOT, 'src', 'content', 'pages');
+  const publicImagesDir = path.join(BLOG_ROOT, '.imports', 'public', 'images', 'sst-series');
+  const postsOutDir = path.join(BLOG_ROOT, '.imports', 'content', 'posts');
+  const pagesOutDir = path.join(BLOG_ROOT, '.imports', 'content', 'pages');
 
   fs.mkdirSync(postsOutDir, { recursive: true });
   fs.mkdirSync(pagesOutDir, { recursive: true });
@@ -249,7 +249,7 @@ function main() {
     console.log(`Synced page: glossary.md (${wordCount} words)`);
   }
 
-  console.log('Sync complete!');
+  console.log('Staged in .imports/ only. Review changes before merging.');
 }
 
 main();

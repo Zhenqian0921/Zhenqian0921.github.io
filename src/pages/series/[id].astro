@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Outline from '../../components/Outline.astro';
+import Entries from '../../components/Entries.astro';
+import { library } from '../../lib/library';
+export async function getStaticPaths(){
+  return (await library()).collections.map(group=>({params:{id:group.id},props:{group}}));
+}
+const {group}=Astro.props;
+const guide=group.id==='simcenter-sst' ? await getEntry('pages','series-sst') : undefined;
+const {Content,headings}=guide ? await render(guide) : {Content:null,headings:[]};
+---
+<BaseLayout title={group.title} description={group.intro} showProgress={!!guide}>
+<div class="shell notebook">
+<a class="article-back" href="/series/">← 所有专栏</a>
+<h1>{group.title}</h1>
+<p>{group.intro}</p><small>{group.status} · {group.members.length} 篇</small>
+<Entries posts={group.members} ordered/>
+<Outline headings={headings} label="专栏导读"/>
+{Content && <article class="prose"><Content/></article>}
+</div></BaseLayout>

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 function stripMarkdown(md: string): string {
   return md
@@ -11,47 +11,24 @@ function stripMarkdown(md: string): string {
     .trim();
 }
 
-function extractHeadings(md: string): string[] {
-  const matches = md.match(/^#{2,3}\s+(.+)$/gm) || [];
-  return matches.map((m) => m.replace(/^#{2,3}\s+/, '').trim());
-}
-
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection('posts')).sort(
-    (a, b) => (a.data.seriesOrder ?? 99) - (b.data.seriesOrder ?? 99)
-  );
+  const posts = await getCollection('posts');
   const pages = await getCollection('pages');
-
-  const entries = [
-    ...posts.map((post) => {
-      const plain = stripMarkdown(post.body ?? '');
-      return {
-        title: post.data.title,
-        url: `/posts/${post.id}/`,
-        category: post.data.seriesOrder ? `第 ${post.data.seriesOrder} 篇` : '文章',
-        tags: post.data.tags,
-        headings: extractHeadings(post.body ?? ''),
-        excerpt: post.data.description,
-        body: plain,
-      };
-    }),
-    ...pages.map((page) => {
-      const plain = stripMarkdown(page.body ?? '');
-      const url = page.id === 'glossary' ? '/glossary/' : '/series/simcenter-sst/';
-      const category = page.id === 'glossary' ? '术语表' : '专栏导航';
-      return {
-        title: page.data.title,
-        url,
-        category,
-        tags: ['Simcenter 3D SST', category],
-        headings: extractHeadings(page.body ?? ''),
-        excerpt: page.data.description,
-        body: plain,
-      };
-    }),
-  ];
-
-  return new Response(JSON.stringify(entries), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  });
+  const entries = await Promise.all([...posts,...pages].map(async page=>{
+    const {headings} = await render(page);
+    const url = page.collection==='posts' ? '/posts/'+page.id+'/' :
+      page.id==='glossary' ? '/glossary/' : '/series/simcenter-sst/';
+    const category = page.collection==='posts' ? '文章' : '资料';
+    const raw = (page.body??'').replace(/```[\s\S]*?```/g,' ');
+    const chunks=raw.split(/^#{2,3}\s+.*$/gm);
+    const outline=headings.filter(h=>h.depth===2 || h.depth===3);
+    if (chunks.length !== outline.length+1) throw Error('Search outline mismatch: '+page.id);
+    const base={title:page.data.title,url,category,excerpt:page.data.description,
+      tags:page.collection==='posts'?page.data.tags:[],headings:[] as string[],body:stripMarkdown(chunks[0])};
+    return [base,...outline.map((h,i)=>({
+      ...base, title:h.text, category:page.data.title, tags:[], headings:[h.text],
+      body:stripMarkdown(chunks[i+1]), url:url+'#'+encodeURIComponent(h.slug)
+    }))];
+  }));
+  return new Response(JSON.stringify(entries.flat()),{headers:{'Content-Type':'application/json; charset=utf-8'}});
 };

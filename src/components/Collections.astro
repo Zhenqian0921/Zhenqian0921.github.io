@@ -1,0 +1,7 @@
+---
+import { library } from '../lib/library';
+const {collections} = await library();
+---
+<ul class="entries">
+ {collections.map(s=><li><a href={s.url}><span>{s.title}</span><small>{s.members.length} 篇 · {s.status}</small><p>{s.intro}</p></a></li>)}
+</ul>

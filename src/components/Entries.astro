@@ -1,0 +1,12 @@
+---
+import {postUrl, type Post} from '../lib/library';
+interface Props { posts: Post[]; ordered?: boolean; summary?: boolean }
+const {posts, ordered, summary} = Astro.props;
+---
+<ul class="entries">
+  {posts.map(p=><li><a href={postUrl(p)}>
+    <span>{ordered && <small>{String(p.data.seriesOrder).padStart(2,'0')} / </small>}{p.data.title}</span>
+    <small>{ordered ? (p.data.readingMinutes ? p.data.readingMinutes+' 分钟' : '') : p.data.pubDate.toISOString().slice(0,10)}</small>
+    {summary && <p>{p.data.description}</p>}
+  </a></li>)}
+</ul>

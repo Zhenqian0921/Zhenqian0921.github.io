@@ -1,125 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
-
-const posts = (await getCollection('posts')).sort((a, b) => {
-  const dateDiff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
-  if (dateDiff !== 0) return dateDiff;
-  return (b.data.seriesOrder ?? 0) - (a.data.seriesOrder ?? 0);
-});
-
-const totalWords = posts.reduce((acc, p) => acc + (p.data.wordCount ?? 0), 0);
-const wordsK = (totalWords / 1000).toFixed(1);
-const seriesSet = new Set(posts.map((p) => p.data.series).filter(Boolean));
-const latestYear = posts[0]?.data.pubDate.getFullYear() ?? new Date().getFullYear();
+import Entries from '../components/Entries.astro';
+import Collections from '../components/Collections.astro';
+import {library} from '../lib/library';
+const {posts}=await library();
+const picks=posts.filter(p=>p.data.featured).slice(0,3);
 ---
-
-<BaseLayout>
-  <div class="shell">
-    <section class="mission-intro">
-      <svg class="orbital-horizon" viewBox="0 0 680 44" fill="none" aria-hidden="true">
+<BaseLayout><div class="shell notebook">
+<section class="mission-intro">
+<svg class="orbital-horizon" viewBox="0 0 680 44" fill="none" aria-hidden="true">
         <line x1="0" y1="36" x2="680" y2="36" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
         <path d="M 0 36 Q 310 -8 680 20" stroke="currentColor" stroke-opacity="0.42" stroke-width="1" />
         <circle cx="518" cy="14.5" r="2.6" fill="currentColor" />
         <circle cx="518" cy="14.5" r="6.8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
         <line x1="518" y1="22" x2="518" y2="36" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="2 2" />
       </svg>
-
-      <div class="mission-kicker mono-label">
-        <span>PERSONAL BLOG // NOTEBOOK</span>
-        <span class="mission-status">
-          <span class="mission-status-led" aria-hidden="true"></span>
-          <span>ACTIVE · {latestYear}</span>
-        </span>
-      </div>
-
-      <h1 class="mission-title">{SITE.title}</h1>
-      <p class="mission-desc">
-        你好，我是 Liu Zhenqian。这里是我的个人博客，用来记录工程与仿真、代码与工具、阅读思考，以及所有让我保持好奇的主题与随笔。
-      </p>
-
-      <div class="mission-links">
-        <a class="sx-btn" href="#writing">WRITING ↓</a>
-        <a class="sx-btn sx-btn-ghost" href="/series/simcenter-sst/">SERIES</a>
-        <a class="sx-btn sx-btn-ghost" href="/about/">ABOUT</a>
-        <a class="sx-btn sx-btn-ghost" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-      </div>
-    </section>
-
-    <section class="telemetry-strip" aria-label="站点概览">
-      <div class="telemetry-cell">
-        <span class="telemetry-val">{String(posts.length).padStart(2, '0')}</span>
-        <span class="telemetry-key">POSTS</span>
-      </div>
-      <div class="telemetry-cell">
-        <span class="telemetry-val">{String(seriesSet.size).padStart(2, '0')}</span>
-        <span class="telemetry-key">SERIES</span>
-      </div>
-      <div class="telemetry-cell">
-        <span class="telemetry-val">{wordsK}K</span>
-        <span class="telemetry-key">WORDS</span>
-      </div>
-      <div class="telemetry-cell">
-        <span class="telemetry-val">{latestYear}</span>
-        <span class="telemetry-key">UPDATED</span>
-      </div>
-    </section>
-
-    <section class="index-section" id="writing">
-      <div class="index-section-head">
-        <span class="mono-label">WRITING // RECENT</span>
-        <span class="mono-label">{String(posts.length).padStart(2, '0')} ENTRIES</span>
-      </div>
-
-      <ul class="chiri-list">
-        {
-          posts.map((post, idx) => (
-            <li>
-              <a href={`/posts/${post.id}/`}>
-                <div class="chiri-row">
-                  <span class="chiri-index">
-                    {String(posts.length - idx).padStart(2, '0')}
-                  </span>
-                  <p class="chiri-title">{post.data.shortTitle || post.data.title}</p>
-                  <div class="chiri-divider" aria-hidden="true" />
-                  <p class="chiri-date">{post.data.pubDate.toISOString().slice(0, 10)}</p>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class="index-section">
-      <div class="index-section-head">
-        <span class="mono-label">SERIES &amp; COLLECTIONS</span>
-        <span class="mono-label">CURATED</span>
-      </div>
-
-      <ul class="chiri-list">
-        <li>
-          <a href="/series/simcenter-sst/">
-            <div class="chiri-row">
-              <span class="chiri-index">S1</span>
-              <p class="chiri-title">Simcenter 3D Space Systems Thermal 深度译注专栏（第一期 · 6 篇）</p>
-              <div class="chiri-divider" aria-hidden="true" />
-              <p class="chiri-date">SERIES</p>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="/glossary/">
-            <div class="chiri-row">
-              <span class="chiri-index">G1</span>
-              <p class="chiri-title">空间热分析与 SST 统一中英术语表（88 条 · 即时检索）</p>
-              <div class="chiri-divider" aria-hidden="true" />
-              <p class="chiri-date">GLOSSARY</p>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </div>
-</BaseLayout>
+<div class="mission-kicker mono-label">ENGINEERING NOTES &amp; ESSAYS</div>
+<h1 class="mission-title">Liu Zhenqian</h1>
+<p class="mission-desc">我关注航天器设计、工程仿真和人工智能。这里记录建模时遇到的问题、可以动手复现的小实验，以及阅读和生活中的一些想法。</p>
+<div class="mission-links"><a href="/now/">近况 ↗</a><a href="/tags/">按标签阅读</a><a href="/rss.xml">订阅 RSS</a></div>
+</section>
+<section><h2>精选文章</h2><Entries posts={picks} summary/></section>
+<section id="writing"><h2>近期更新 <a href="/archive/">全部 {posts.length} 篇 →</a></h2><Entries posts={posts.slice(0,5)}/></section>
+<section><h2>专题专栏 <a href="/series/">全部专栏 →</a></h2><Collections/></section>
+<section><h2>个人项目 <a href="/projects/">代码与附件 →</a></h2><p>下载实验脚本和计算结果，或查看这个博客的源代码。</p></section>
+</div></BaseLayout>

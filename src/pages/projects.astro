@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {SITE} from '../config/site';
+import {library,postUrl} from '../lib/library';
+const {posts}=await library();
+---
+<BaseLayout title="项目与代码"><div class="shell notebook">
+<h1>项目与代码</h1>
+{posts.filter(p=>p.data.attachments.length).map(p=><section>
+<h2><a href={postUrl(p)}>{p.data.title} ↗</a></h2><p>{p.data.description}</p>
+<div class="tag-row">{p.data.attachments.map(a=><a class="tag-chip" href={a.file} download>{a.label} ↓</a>)}</div>
+</section>)}
+<section><h2>个人博客</h2><p>用 Astro 构建的静态站点，包含数学公式、交互流程图、章节搜索和中英术语表。</p>
+<a href={SITE.repoUrl}>查看 GitHub 仓库 ↗</a></section>
+</div></BaseLayout>
