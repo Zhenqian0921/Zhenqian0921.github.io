@@ -3,33 +3,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 ---
 
-<BaseLayout title="ABOUT" description={`关于 ${SITE.author} 与 ${SITE.fullTitle}`}>
+<BaseLayout title="About" description={`关于 ${SITE.author} 与这个个人博客`}>
   <div class="shell">
     <header class="article-header">
       <a class="article-back" href="/">← INDEX</a>
       <div class="article-ep-line mono-label">
-        <span>PROFILE // {SITE.enTitle}</span>
+        <span>PROFILE // PERSONAL</span>
       </div>
-      <h1 class="article-h1">关于 {SITE.title}</h1>
-      <p class="article-summary">{SITE.author} 的个人航天热控与多物理场仿真技术笔记。</p>
+      <h1 class="article-h1">关于 {SITE.author}</h1>
+      <p class="article-summary">记录学习、工程、工具、阅读与任何值得留存的念头。</p>
     </header>
 
     <article class="prose">
-      <h2>研究与工程记录方向</h2>
-      <ul>
-        <li><strong>空间系统热分析（SST / TMG）</strong>：轨道外热流、GPU 光线追踪辐射、MLI / 恒导热管组件建模、非共节点热耦合与热平衡试验（TBT）修正；</li>
-        <li><strong>多物理场与系统级协同</strong>：光机热集成分析（STOP）、1D/3D 热-流体联合仿真（Simcenter Amesim + 3D Thermal）、热降阶模型（ROM）；</li>
-        <li><strong>CAE 自动化与 AI4Sci</strong>：NXOpen Python 批量前后处理、物理一致性代理模型与开源航天热分析工具链。</li>
-      </ul>
-
-      <h2>内容编写原则</h2>
+      <h2>关于这里</h2>
       <p>
-        本站技术专栏坚持<strong>「主篇精译 + 多源互证 + 工程评注」</strong>：所有案例数据、求解器行为与官方图示均明确标注原始出处与核验边界，编者工程延伸部分显式区分，确保每一篇都可作为长期查证的工程手册。
+        你好，我是 <strong>{SITE.author}</strong>。这是一个不设边界的个人博客，既会写工作与研究中的硬核技术专题（例如航天热控、CAE 多物理场仿真、科学计算与自动化），也会陆续写代码折腾、AI 工具实践、书影笔记、效率方法论，以及任何当下感兴趣的话题。
       </p>
 
-      <h2>站点与联系</h2>
+      <h2>内容与形式</h2>
       <ul>
-        <li>前端架构：Astro 5（Chiri 极简单栏 × SpaceX 黑白极简美学）、本地 KaTeX 数学排版、Mermaid 交互流程图与高清大图灯箱</li>
+        <li><strong>专题连载</strong>：把某一领域零散的一手资料、原理与实战经验整理成体系化专栏（目前第一期已完成 <a href="/series/simcenter-sst/">Simcenter 3D SST 深度译注专栏</a>）；</li>
+        <li><strong>独立笔记与随笔</strong>：不拘篇幅与主题，记录日常实验、阅读摘录、工具流与思考片段。</li>
+      </ul>
+
+      <h2>站点信息与联系</h2>
+      <ul>
+        <li>站点构建：Astro 静态站点 · 本地 KaTeX 数学公式 · Mermaid 流程图 · 系统明暗主题自适应</li>
         <li>GitHub：<a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">{SITE.githubUrl}</a></li>
         <li>RSS 订阅：<a href="/rss.xml">/rss.xml</a></li>
       </ul>

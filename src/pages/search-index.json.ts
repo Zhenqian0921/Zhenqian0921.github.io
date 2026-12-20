@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
       return {
         title: post.data.title,
         url: `/posts/${post.id}/`,
-        category: `第 ${post.data.seriesOrder ?? ''} 篇`,
+        category: post.data.seriesOrder ? `第 ${post.data.seriesOrder} 篇` : '文章',
         tags: post.data.tags,
         headings: extractHeadings(post.body ?? ''),
         excerpt: post.data.description,

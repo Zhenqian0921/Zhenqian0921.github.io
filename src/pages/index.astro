@@ -3,13 +3,16 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 
-const posts = (await getCollection('posts')).sort(
-  (a, b) => (a.data.seriesOrder ?? 99) - (b.data.seriesOrder ?? 99)
-);
+const posts = (await getCollection('posts')).sort((a, b) => {
+  const dateDiff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  if (dateDiff !== 0) return dateDiff;
+  return (b.data.seriesOrder ?? 0) - (a.data.seriesOrder ?? 0);
+});
 
 const totalWords = posts.reduce((acc, p) => acc + (p.data.wordCount ?? 0), 0);
-const totalFigs = posts.reduce((acc, p) => acc + (p.data.figureCount ?? 0), 0) + 1;
 const wordsK = (totalWords / 1000).toFixed(1);
+const seriesSet = new Set(posts.map((p) => p.data.series).filter(Boolean));
+const latestYear = posts[0]?.data.pubDate.getFullYear() ?? new Date().getFullYear();
 ---
 
 <BaseLayout>
@@ -17,68 +20,68 @@ const wordsK = (totalWords / 1000).toFixed(1);
     <section class="mission-intro">
       <svg class="orbital-horizon" viewBox="0 0 680 44" fill="none" aria-hidden="true">
         <line x1="0" y1="36" x2="680" y2="36" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
-        <path d="M 0 36 Q 310 -8 680 20" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
-        <circle cx="518" cy="14.5" r="2.8" fill="currentColor" />
-        <circle cx="518" cy="14.5" r="7" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" />
-        <line x1="518" y1="22" x2="518" y2="36" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 2" />
-        <text x="534" y="9" fill="currentColor" fill-opacity="0.52" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.5">LEO // 550 KM</text>
+        <path d="M 0 36 Q 310 -8 680 20" stroke="currentColor" stroke-opacity="0.42" stroke-width="1" />
+        <circle cx="518" cy="14.5" r="2.6" fill="currentColor" />
+        <circle cx="518" cy="14.5" r="6.8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+        <line x1="518" y1="22" x2="518" y2="36" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="2 2" />
       </svg>
 
       <div class="mission-kicker mono-label">
-        <span>{SITE.author} // {SITE.enTitle}</span>
+        <span>PERSONAL BLOG // NOTEBOOK</span>
         <span class="mission-status">
           <span class="mission-status-led" aria-hidden="true"></span>
-          <span>SERIES 01 · NOMINAL</span>
+          <span>ACTIVE · {latestYear}</span>
         </span>
       </div>
 
       <h1 class="mission-title">{SITE.title}</h1>
       <p class="mission-desc">
-        专注航天器轨道热分析、Simcenter 3D Space Systems Thermal（TMG）、GPU 光追辐射、光机热耦合（STOP）、1D/3D 系统级联仿与工程自动化。坚持一手原厂文献精译、底层理论互证与实战排坑记录。
+        你好，我是 Liu Zhenqian。这里是我的个人博客，用来记录工程与仿真、代码与工具、阅读思考，以及所有让我保持好奇的主题与随笔。
       </p>
 
       <div class="mission-links">
-        <a class="sx-btn" href="/posts/01-overview-and-selection/">READ EP.01 →</a>
-        <a class="sx-btn sx-btn-ghost" href="/series/simcenter-sst/">SERIES OVERVIEW</a>
-        <a class="sx-btn sx-btn-ghost" href="/glossary/">GLOSSARY</a>
+        <a class="sx-btn" href="#writing">WRITING ↓</a>
+        <a class="sx-btn sx-btn-ghost" href="/series/simcenter-sst/">SERIES</a>
+        <a class="sx-btn sx-btn-ghost" href="/about/">ABOUT</a>
+        <a class="sx-btn sx-btn-ghost" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
       </div>
     </section>
 
-    <section class="telemetry-strip" aria-label="站点数据">
+    <section class="telemetry-strip" aria-label="站点概览">
       <div class="telemetry-cell">
         <span class="telemetry-val">{String(posts.length).padStart(2, '0')}</span>
-        <span class="telemetry-key">ARTICLES</span>
+        <span class="telemetry-key">POSTS</span>
       </div>
       <div class="telemetry-cell">
-        <span class="telemetry-val">{totalFigs}</span>
-        <span class="telemetry-key">TECH PLATES</span>
+        <span class="telemetry-val">{String(seriesSet.size).padStart(2, '0')}</span>
+        <span class="telemetry-key">SERIES</span>
       </div>
       <div class="telemetry-cell">
         <span class="telemetry-val">{wordsK}K</span>
         <span class="telemetry-key">WORDS</span>
       </div>
       <div class="telemetry-cell">
-        <span class="telemetry-val">SST · S01</span>
-        <span class="telemetry-key">ACTIVE TRACK</span>
+        <span class="telemetry-val">{latestYear}</span>
+        <span class="telemetry-key">UPDATED</span>
       </div>
     </section>
 
-    <section class="index-section">
+    <section class="index-section" id="writing">
       <div class="index-section-head">
-        <span class="mono-label">SIMCENTER 3D SST // SERIES 01</span>
-        <a class="index-section-more" href="/series/simcenter-sst/">ALL 06 →</a>
+        <span class="mono-label">WRITING // RECENT</span>
+        <span class="mono-label">{String(posts.length).padStart(2, '0')} ENTRIES</span>
       </div>
 
       <ul class="chiri-list">
         {
-          posts.map((post) => (
+          posts.map((post, idx) => (
             <li>
               <a href={`/posts/${post.id}/`}>
                 <div class="chiri-row">
                   <span class="chiri-index">
-                    {String(post.data.seriesOrder ?? 0).padStart(2, '0')}
+                    {String(posts.length - idx).padStart(2, '0')}
                   </span>
-                  <p class="chiri-title">{post.data.shortTitle}</p>
+                  <p class="chiri-title">{post.data.shortTitle || post.data.title}</p>
                   <div class="chiri-divider" aria-hidden="true" />
                   <p class="chiri-date">{post.data.pubDate.toISOString().slice(0, 10)}</p>
                 </div>
@@ -91,47 +94,32 @@ const wordsK = (totalWords / 1000).toFixed(1);
 
     <section class="index-section">
       <div class="index-section-head">
-        <span class="mono-label">REFERENCE &amp; ARCHITECTURE</span>
-        <span class="mono-label">CLICK PLATE TO ZOOM</span>
+        <span class="mono-label">SERIES &amp; COLLECTIONS</span>
+        <span class="mono-label">CURATED</span>
       </div>
 
       <ul class="chiri-list">
         <li>
           <a href="/series/simcenter-sst/">
             <div class="chiri-row">
-              <span class="chiri-index">R1</span>
-              <p class="chiri-title">Simcenter 3D SST 第一期专栏全景路线与原始文献索引</p>
+              <span class="chiri-index">S1</span>
+              <p class="chiri-title">Simcenter 3D Space Systems Thermal 深度译注专栏（第一期 · 6 篇）</p>
               <div class="chiri-divider" aria-hidden="true" />
-              <p class="chiri-date">INDEX</p>
+              <p class="chiri-date">SERIES</p>
             </div>
           </a>
         </li>
         <li>
           <a href="/glossary/">
             <div class="chiri-row">
-              <span class="chiri-index">R2</span>
-              <p class="chiri-title">航天热控与 SST 统一中英术语表（88 条 · 支持即时检索）</p>
+              <span class="chiri-index">G1</span>
+              <p class="chiri-title">空间热分析与 SST 统一中英术语表（88 条 · 即时检索）</p>
               <div class="chiri-divider" aria-hidden="true" />
               <p class="chiri-date">GLOSSARY</p>
             </div>
           </a>
         </li>
       </ul>
-
-      <div class="roadmap-plate">
-        <div class="roadmap-plate-bar mono-label">
-          <span>PLATE 00 // SERIES 01 ROADMAP</span>
-          <span>300 DPI</span>
-        </div>
-        <div class="roadmap-plate-img">
-          <img
-            src="/images/sst-series/fig00_series_roadmap.png"
-            alt="Simcenter 3D Space Systems Thermal 第一期 6 篇深度专栏全景路线图"
-            class="zoomable-img"
-            loading="lazy"
-          />
-        </div>
-      </div>
     </section>
   </div>
 </BaseLayout>

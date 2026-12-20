@@ -1,6 +1,6 @@
-# 轨道热控与仿真笔记 · AeroCAE Thermal Lab
+# Liu Zhenqian
 
-个人技术博客源码仓库，托管于 GitHub Pages：**<https://zhenqian0921.github.io>**
+个人博客源码仓库，托管于 GitHub Pages：**<https://zhenqian0921.github.io>**
 
 ## 技术栈
 - **Astro 5**（纯静态构建，零后端依赖）

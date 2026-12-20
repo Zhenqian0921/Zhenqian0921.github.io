@@ -8,12 +8,13 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { href: '/series/simcenter-sst/', label: 'SST' },
-  { href: '/glossary/', label: 'GLOSSARY' },
+  { href: '/', label: 'WRITING' },
+  { href: '/series/simcenter-sst/', label: 'SERIES' },
   { href: '/about/', label: 'ABOUT' },
 ];
 
 function isActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/' || path === '' || path.startsWith('/posts/');
   return path.startsWith(href);
 }
 ---
@@ -23,7 +24,7 @@ function isActive(href: string, path: string): boolean {
     <div class="header-row">
       <a class="site-brand" href="/">
         <span class="site-brand-dot" aria-hidden="true"></span>
-        <span>{SITE.enTitle}</span>
+        <span>{SITE.title}</span>
       </a>
 
       <nav class="header-nav" aria-label="主导航">
