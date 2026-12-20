@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="访问统计说明">
+<div class="shell notebook"><h1>访问统计说明</h1>
+<article class="prose">
+<p>本站通过 Cloudflare Workers 与 D1 汇总访问情况，用于改进文章与检索工具。原 GitHub Pages 地址和 Workers 入口分别统计，同一次访问可能触发多个请求。</p>
+<h2>哪些内容会被记录</h2>
+<p>Workers 入口按北京时间汇总公开资源路径、客户端类别、来源类别、请求次数和机器人验证信号。MCP 只统计工具名称和结果类型。原站通过脚本记录页面加载。浏览器端还会记录文章滚动深度、聚焦 30 秒、复制代码、复制引用、图片点击以及搜索是否命中等事件。</p>
+<p>本站的统计表不存储 IP、访客标识、原始 User-Agent、完整来源网址、查询参数、搜索原文或 MCP 参数。我们不设置用于追踪的 Cookie。平台为提供服务可能另行处理网络信息。</p>
+<h2>保留时间与选择</h2>
+<p>线上统计按天汇总，保留最近 365 天。开启浏览器的 Do Not Track 或 Global Privacy Control 可停用本站的浏览器事件记录。服务器仍会统计资源请求，无法从中确定独立访客人数或 AI 是否引用了文章。</p>
+</article></div></BaseLayout>

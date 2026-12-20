@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "admin": "node admin/start.mjs",
+    "admin:test": "node --test admin/test.mjs",
     "sync": "node scripts/sync-sst-series.mjs",
     "dev": "astro dev",
     "build": "astro build",
@@ -14,6 +16,7 @@
     "@astrojs/sitemap": "^3.3.0",
     "astro": "^5.7.10",
     "katex": "^0.16.22",
+    "marked": "16.4.2",
     "mermaid": "^11.6.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"

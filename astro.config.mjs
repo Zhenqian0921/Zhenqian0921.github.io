@@ -5,6 +5,11 @@ import rehypeKatex from 'rehype-katex';
 import { remarkMermaid } from './src/plugins/remark-mermaid.mjs';
 
 export default defineConfig({
+  vite: {
+    server: {
+      fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.admin-data/**'] },
+    },
+  },
   site: 'https://zhenqian0921.github.io',
   output: 'static',
   trailingSlash: 'always',

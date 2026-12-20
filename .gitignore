@@ -6,3 +6,7 @@ Thumbs.db
 *.log
 
 .imports/
+.admin-data/
+
+.wrangler/
+docs/editorial-plan-*.md
