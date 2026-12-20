@@ -34,12 +34,13 @@ export function createApp(root,file,secret){
   const admin=local(async(req,res,url,origin)=>{
     const path=url.pathname;
     res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-    res.setHeader('Referrer-Policy','no-referrer');
+    // Chrome sends Origin: null on form POST with no-referrer.
+    res.setHeader('Referrer-Policy','same-origin');
     const send=(code,body='',type='text/html; charset=utf-8')=>{
       res.writeHead(code,{'Content-Type':type});res.end(body);
     };
     const redirect=to=>{res.setHeader('Location',to);send(303);};
-    if(path==='/')return redirect('/manage/');
+    if(path==='/'||path==='/manage'||(path==='/manage/login'&&req.method==='GET'))return redirect('/manage/');
     if(path==='/manage/style.css')return send(200,css,'text/css');
     if(!['GET','POST'].includes(req.method)) return send(405);
     const token=req.headers.cookie?.match(/(?:^|; *)blog_sid=([a-zA-Z0-9_-]+)/)?.[1];
@@ -48,7 +49,9 @@ export function createApp(root,file,secret){
     const authenticated=sessions.has(token);
     const cookie=(id,ttl)=>res.setHeader('Set-Cookie','blog_sid='+id+'; Path=/manage/; HttpOnly; SameSite=Strict; Max-Age='+ttl);
     if(req.method==='POST'){
-      if(req.headers.origin!==origin || req.headers['content-type']?.split(';')[0]!=='application/x-www-form-urlencoded')return send(403);
+      if(req.headers.origin!==origin || req.headers['content-type']?.split(';')[0]!=='application/x-www-form-urlencoded'){
+        return send(403,'<html lang="zh-CN"><meta charset="utf-8"><p>未能验证表单来源，操作未执行。</p><a href="/manage/">重新打开管理台</a></html>');
+      }
       let body='';
       req.setEncoding('utf8');
       for await(const chunk of req){

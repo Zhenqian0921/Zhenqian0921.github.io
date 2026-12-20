@@ -47,6 +47,9 @@ test('public content, isolated admin, editorial workflow and private counters',a
     method:'POST',headers:{cookie,origin:from},redirect:'manual',body:new URLSearchParams(data)
   });
   assert.equal((await get('export')).status,401);
+  assert.equal((await get('')).headers.get('referrer-policy'),'same-origin');
+  assert.equal((await post('login',{key:secret},'null')).status,403);
+  assert.equal((await get('login')).url,origin+'/manage/');
   assert.equal((await post('login',{key:'wrong'})).status,401);
   assert.equal((await post('login',{key:secret},pub)).status,403);
   const auth=await post('login',{key:secret});
