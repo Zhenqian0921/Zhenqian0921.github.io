@@ -3,7 +3,7 @@ title: "航天器热分析的软件选型与建模流程"
 description: "结构改了一版，热模型要重做多少？从几何简化、装配关系和温度传递三个环节，对比 SST、Thermal Desktop 和 ESATAN-TMS。"
 pubDate: 2026-12-15
 seriesOrder: 1
-tags: ["Simcenter 3D SST", "软件选型", "商业航天", "工作流"]
+tags: ["Simcenter 3D SST", "热-结构耦合", "软件选型", "工作流"]
 cover: "/images/sst-series/fig01_mynaric_impact.png"
 coverAlt: "Mynaric 商业航天激光通信终端热建模效率跃迁图"
 readingMinutes: 14
@@ -42,7 +42,7 @@ revisions:
 激光终端依靠高精度反射镜收发激光束。在轨卫星绕地运行期间经历剧烈冷热交变，**任何超差温度梯度引起的反射镜热弹性变形，都会直接导致激光失锁**。在商业星座高速竞标期，兼具极高精度与上市速度（Speed-to-market）的仿真工具链成为决胜关键。
 
 ![图 1-1 Mynaric 激光通信终端实物外观与大面积散热翅片结构](/images/sst-series/source/src_art01_mynaric_hardware.jpg)
-*图 1-1 Mynaric 激光通信终端实物外观（含顶部光学圆顶与大面积铝制翅片散热结构），高指向精度反射镜对在轨温度梯度与热弹性变形极其敏感。图源：Siemens Digital Industries Software 官方 Mynaric 案例研究（https://resources.sw.siemens.com/en-US/case-study-mynaric/）*
+*图 1-1 Mynaric 激光通信终端实物外观（含顶部光学圆顶与大面积铝制翅片散热结构），高指向精度反射镜对在轨温度梯度与热弹性变形极其敏感。图源：[Siemens Digital Industries Software 官方 Mynaric 案例研究](https://resources.sw.siemens.com/en-US/case-study-mynaric/)*
 
 #### 旧工具链之困：手工重画网格、2D 近似与“半天级”跨学科交接
 
@@ -62,7 +62,7 @@ Mynaric 仿真工程团队负责人 **Christoph Triebig** 直言，团队原有�
 4. **可视化 GUI 与生态延展**：GUI 可视化与内置自动化使模型搭建效率**提升至原来的 2 倍**；依托原厂响应与 Siemens Xcelerator Academy 资源，公司正同步推进机载激光通信终端等新应用，Triebig 也表示团队已基于 Simcenter STAR-CCM+ 搭建了部分仿真并看好其在后续项目中的应用。
 
 ![图 1-2 Mynaric 激光通信终端光学头部在 Simcenter 3D SST 中的三维实体热仿真温度分布云图](/images/sst-series/source/src_art01_mynaric_terminal_contour.jpg)
-*图 1-2 Mynaric 激光通信终端光学头部在 Simcenter 3D SST 中的三维实体热仿真温度分布云图（可直接一键映射至 Simcenter Nastran 进行热弹性变形与 STOP 评估）。图源：Siemens Digital Industries Software 官方 Mynaric 案例研究（https://resources.sw.siemens.com/en-US/case-study-mynaric/）*
+*图 1-2 Mynaric 激光通信终端光学头部在 Simcenter 3D SST 中的三维实体热仿真温度分布云图（可直接一键映射至 Simcenter Nastran 进行热弹性变形与 STOP 评估）。图源：[Siemens Digital Industries Software 官方 Mynaric 案例研究](https://resources.sw.siemens.com/en-US/case-study-mynaric/)*
 
 > **原文核心引语精译（Christoph Triebig, Mynaric 仿真工程团队负责人）**：
 > - “在旧系统下，一名资深工程师需要花整整一个月完成终端新改型建模；改用 Simcenter 3D 空间系统热分析（SST）后，仅用一周即可完成。”

@@ -3,7 +3,7 @@ title: "热模型降阶、试验相关性分析与 Python 自动化"
 description: "如何判断简化后的模型还能回答原来的问题？从降阶模型的验证工况谈到热平衡试验对比，最后梳理 NXOpen 批处理的准备工作。"
 pubDate: 2026-12-20
 seriesOrder: 6
-tags: ["热降阶模型 ROM", "TBT 试验修正", "NXOpen Python", "工程自动化"]
+tags: ["Simcenter 3D SST", "热-结构耦合", "Python", "降阶与试验修正"]
 cover: "/images/sst-series/fig16_rom_param_reduce_flow.png"
 coverAlt: "空间热降阶模型 PARAM REDUCE 工作流与火星直升机周期对比图"
 readingMinutes: 17
@@ -44,7 +44,7 @@ Maya HTT 官方博客《*Validating ROMs for Quick and Accurate Space Systems Th
 
 ![图 6-1 3D 精细模型、2D 壳模型与 2D 降阶热模型（ROM）求解耗时量级对比](/images/sst-series/source/src_art06_rom_analysis_time.png)
 
-*图 6-1：3D 精细模型、2D 壳模型与 2D 降阶热模型（ROM）的求解耗时量级对比示意：在保持关键接口热响应精度的前提下，ROM 将单次轨道与多工况迭代计算成本压缩至极低水平。图源：Maya HTT 官方技术博客 Validating ROMs: Quick, Accurate Space Systems Thermal Modeling（https://www.mayahtt.com/blog/validating-roms-quick-accurate-space-systems-thermal-modeling/）。*
+*图 6-1：3D 精细模型、2D 壳模型与 2D 降阶热模型（ROM）的求解耗时量级对比示意：在保持关键接口热响应精度的前提下，ROM 将单次轨道与多工况迭代计算成本压缩至极低水平。图源：[Maya HTT 官方技术博客 Validating ROMs: Quick, Accurate Space Systems Thermal Modeling](https://www.mayahtt.com/blog/validating-roms-quick-accurate-space-systems-thermal-modeling/)。*
 
 > **工程评注（核验说明）**：Maya HTT 该篇原博为配套技术白皮书的导读页（白皮书原文需于官网提交表单获取）。下文依据完全公开的 Maya HTT 官方知识库《*How to Generate Reduced Thermal Models in Simcenter 3D*》及 NASA 公开论文，完整补齐 Simcenter 3D 降阶落地细则与跨学科案例。
 
@@ -59,7 +59,7 @@ Maya HTT 官方博客《*Validating ROMs for Quick and Accurate Space Systems Th
 
 ![图 6-2 航天电子机箱全阶三维热有限元模型（左）与节点凝聚降阶模型（右）对比](/images/sst-series/source/src_art06_rom_full_vs_reduced.png)
 
-*图 6-2：Simcenter 3D 航天电子机箱全阶三维热有限元模型（左）与经节点凝聚生成的降阶热模型（右，内部密集印制板网格缩聚为离散 `CM` 节点，仅保留外包络面与接口）直观对比。图源：Maya HTT Simcenter 3D 知识库 Reducing Thermal Models（https://help.mayahtt.com/kb/topics/reducing_thermal_models.html）。*
+*图 6-2：Simcenter 3D 航天电子机箱全阶三维热有限元模型（左）与经节点凝聚生成的降阶热模型（右，内部密集印制板网格缩聚为离散 `CM` 节点，仅保留外包络面与接口）直观对比。图源：[Maya HTT Simcenter 3D 知识库 Reducing Thermal Models](https://help.mayahtt.com/kb/topics/reducing_thermal_models.html)。*
 
 #### 1. 等温分区（Selecting Zones）
 

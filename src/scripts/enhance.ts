@@ -31,7 +31,8 @@ function applyThemePref(pref: ThemePref, persist = true) {
   document.documentElement.setAttribute('data-theme', resolved);
   if (persist) {
     try {
-      localStorage.setItem('aerocae-theme-pref', pref);
+      localStorage.setItem('blog-theme-pref', pref);
+      localStorage.removeItem('aerocae-theme-pref');
     } catch {
       // ignore storage errors
     }
@@ -101,12 +102,6 @@ function setupThemeAndMenu() {
       mq.addListener(onSystemChange);
     }
   }
-
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const nav = document.getElementById('site-nav');
-  menuBtn?.addEventListener('click', () => {
-    nav?.classList.toggle('mobile-open');
-  });
 }
 
 function setupReadingProgress() {
@@ -185,6 +180,7 @@ function setupLightbox() {
 
   const openImage = (src: string, alt: string) => {
     scale = 1;
+    stage.dataset.kind = 'image';
     stage.innerHTML = '';
     const img = document.createElement('img');
     img.src = src;
@@ -198,6 +194,7 @@ function setupLightbox() {
 
   const openSvg = (svgEl: SVGElement, cap: string) => {
     scale = 1;
+    stage.dataset.kind = 'svg';
     stage.innerHTML = '';
     const clone = svgEl.cloneNode(true) as SVGElement;
     clone.style.maxWidth = '88vw';
@@ -236,8 +233,8 @@ function setupLightbox() {
     if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
   });
 
-  // Attach to all prose images and banner images
-  document.querySelectorAll<HTMLImageElement>('.prose img, .zoomable-img').forEach((img) => {
+  // Attach to all prose images
+  document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) => {
     img.addEventListener('click', () => {
       openImage(img.currentSrc || img.src, img.alt || '');
     });
@@ -258,11 +255,14 @@ function setupTocScrollSpy() {
   const headings=Array.from(article.querySelectorAll<HTMLElement>('h2[id],h3[id]'));
   const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('.chiri-toc a,.mobile-toc a'));
   const menu=document.querySelector<HTMLDetailsElement>('.mobile-toc');
+  const headingTitles = new Map<string, string>();
   for (const h of headings) {
+    const titleText = (h.textContent || '').trim();
+    headingTitles.set(h.id, titleText);
     const a=document.createElement('a');
     a.href='#'+encodeURIComponent(h.id);
     a.className='permalink';
-    a.setAttribute('aria-label','章节链接 '+h.textContent);
+    a.setAttribute('aria-label','章节链接 '+titleText);
     a.textContent='#';
     h.append(a);
   }
@@ -296,7 +296,7 @@ function setupTocScrollSpy() {
         const resume=document.createElement('a');
         resume.className='resume';
         resume.href='#'+encodeURIComponent(section.id);
-        resume.textContent='继续阅读 · '+section.firstChild?.textContent;
+        resume.textContent='继续阅读 · '+(headingTitles.get(section.id) || section.textContent?.replace(/#$/, '').trim() || '');
         document.querySelector('.article-header')?.append(resume);
       }
     } catch {}

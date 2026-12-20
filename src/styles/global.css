@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AeroCAE Thermal Lab — Astro Chiri × SpaceX Minimalist Design System
+   Liu Zhenqian Personal Blog — Astro Chiri × SpaceX Minimalist Design System
    Monochrome precision, single-column Chiri rhythm, SpaceX obsidian void,
    wide-tracked aerospace telemetry labels, hairline rules, zero SaaS clutter.
    ========================================================================== */
@@ -287,20 +287,6 @@ html[data-theme="dark"] .astro-code span {
   margin-bottom: 1.15rem;
 }
 
-.mission-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.mission-status-led {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--text-primary);
-  opacity: 0.85;
-}
-
 .mission-title {
   margin: 0 0 0.85rem;
   font-size: clamp(1.75rem, 3.6vw, 2.35rem);
@@ -323,211 +309,6 @@ html[data-theme="dark"] .astro-code span {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-}
-
-.sx-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.52rem 1.05rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  background: transparent;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-
-.sx-btn:hover {
-  background: var(--invert-bg);
-  color: var(--invert-text);
-  border-color: var(--invert-bg);
-}
-
-.sx-btn-ghost {
-  border-color: var(--border);
-  color: var(--text-secondary);
-}
-
-.sx-btn-ghost:hover {
-  border-color: var(--text-primary);
-  color: var(--text-primary);
-  background: transparent;
-}
-
-/* Telemetry Strip */
-.telemetry-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  margin: 0 0 3.25rem;
-}
-
-.telemetry-cell {
-  padding: 0.9rem 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.telemetry-cell + .telemetry-cell {
-  padding-left: 1rem;
-  border-left: 1px solid var(--border);
-}
-
-.telemetry-val {
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: 0.02em;
-}
-
-.telemetry-key {
-  font-family: var(--mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-/* Section Divider Header */
-.index-section {
-  margin-bottom: 3.5rem;
-}
-
-.index-section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.index-section-more {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.index-section-more:hover {
-  color: var(--text-primary);
-}
-
-/* Chiri Signature PostList with Sibling Dimming & Hairline Divider */
-.chiri-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.chiri-list a {
-  display: block;
-  color: var(--text-primary);
-  transition: opacity 0.16s ease-out;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chiri-list:hover a {
-    opacity: 0.34;
-  }
-  .chiri-list:hover a:hover {
-    opacity: 1;
-  }
-  .chiri-list:hover a:hover .chiri-divider {
-    background-color: var(--border-strong);
-  }
-  .chiri-list:hover a:hover .chiri-date,
-  .chiri-list:hover a:hover .chiri-index {
-    color: var(--text-primary);
-  }
-}
-
-.chiri-row {
-  min-height: 3.1rem;
-  padding: 0.45rem 0;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.chiri-index {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-  flex-shrink: 0;
-  width: 1.8rem;
-  transition: color 0.16s ease;
-}
-
-.chiri-title {
-  margin: 0;
-  font-size: 0.96rem;
-  font-weight: 450;
-  color: var(--text-primary);
-  flex-shrink: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chiri-divider {
-  flex: 1 1 auto;
-  min-width: 2rem;
-  height: 1px;
-  background-color: var(--border);
-  transition: background-color 0.16s ease;
-}
-
-.chiri-date {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.03em;
-  color: var(--text-secondary);
-  flex-shrink: 0;
-  white-space: nowrap;
-  transition: color 0.16s ease;
-}
-
-/* Compact Visual Plate Preview on Home */
-.roadmap-plate {
-  margin-top: 1.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-surface);
-  overflow: hidden;
-}
-
-.roadmap-plate-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55rem 0.9rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.roadmap-plate-img {
-  background: #ffffff;
-  padding: 10px;
-}
-
-.roadmap-plate-img img {
-  display: block;
-  width: 100%;
-  cursor: zoom-in;
 }
 
 /* ==========================================================================
@@ -1206,6 +987,10 @@ html[data-theme="dark"] .astro-code span {
   padding: 12px;
 }
 
+html[data-theme="dark"] .lightbox-stage[data-kind="svg"] {
+  background: var(--bg-surface);
+}
+
 .lightbox-stage img {
   display: block;
   max-width: 90vw;
@@ -1277,26 +1062,6 @@ html[data-theme="dark"] .astro-code span {
   .header-row {
     flex-wrap: wrap;
     gap: 0.75rem;
-  }
-  .telemetry-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .telemetry-cell:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
-  .telemetry-cell:nth-child(4) {
-    border-top: 1px solid var(--border);
-  }
-  .chiri-row {
-    gap: 0.55rem;
-  }
-  .chiri-divider {
-    display: none;
-  }
-  .chiri-title {
-    flex: 1 1 auto;
   }
   .series-nav {
     grid-template-columns: 1fr;

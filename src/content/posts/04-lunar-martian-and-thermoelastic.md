@@ -3,7 +3,7 @@ title: "月球、火星热环境与光机热耦合分析"
 description: "同样是地表任务，月球南极的地形阴影和火星大气会怎样改变热边界？从两个案例看温度场如何传递给结构模型。"
 pubDate: 2026-12-18
 seriesOrder: 4
-tags: ["月球热环境", "火星仿真", "机构运动", "光机热 STOP"]
+tags: ["Simcenter 3D SST", "辐射传热", "热-结构耦合", "行星热环境"]
 cover: "/images/sst-series/fig10_moon_vs_mars_thermal.png"
 coverAlt: "月球与火星表面热环境物理机制对比图"
 readingMinutes: 15
@@ -82,7 +82,7 @@ revisions:
 
 ![图 4-2 基于 NASA LRO QuickMap 的月球南极表面热环境分布与 Artemis III 候选着陆区](/images/sst-series/source/src_art04_lunar_south_pole_lro.png)
 
-*图 4-2：基于 NASA LRO QuickMap 的月球南极（85°S 以南）表面热环境分布与 Artemis III 候选着陆区（含 Malapert Massif、Haworth、Connecting Ridge、Shackleton 邻峰、Faustini Rim A 等），极亮高温脊线与深蓝永久阴影区（PSR）交错并存。图源：Siemens Simcenter 博客 Spacecraft thermal simulation: parking your spacecraft（底图据 NASA LRO QuickMap，https://blogs.sw.siemens.com/simcenter/spacecraft-thermal-simulation-parking-your-spacecraft/）。*
+*图 4-2：基于 NASA LRO QuickMap 的月球南极（85°S 以南）表面热环境分布与 Artemis III 候选着陆区（含 Malapert Massif、Haworth、Connecting Ridge、Shackleton 邻峰、Faustini Rim A 等），极亮高温脊线与深蓝永久阴影区（PSR）交错并存。图源：[Siemens Simcenter 博客 Spacecraft thermal simulation: parking your spacecraft](https://blogs.sw.siemens.com/simcenter/spacecraft-thermal-simulation-parking-your-spacecraft/)（底图据 NASA LRO QuickMap）。*
 
 针对大尺度南极地形的辐射求解难题，Siemens 团队在 Simcenter 3D SST 中构建了一套高效选址流程：
 
@@ -125,7 +125,7 @@ revisions:
 
 ![图 4-4 Simcenter 3D 月球车整车热分析模型结构分解](/images/sst-series/source/src_art04_lunar_rover_thermal_model.png)
 
-*图 4-4：Simcenter 3D 月球车整车热分析模型结构分解，涵盖车体（Rover Body）、电子载荷（Payload）、太阳翼（Solar Panels）、温控加热块（Thermostat Heated Block）、车轮（Wheels）、坡道（Ramp）与耦合月面网格（Lunar Surface）。图源：Siemens Simcenter / Maya HTT 客座博客 From Apollo to Artemis: How the digital twin is accelerating lunar rover development（https://blogs.sw.siemens.com/simcenter/accelerating-lunar-rover-development/）。*
+*图 4-4：Simcenter 3D 月球车整车热分析模型结构分解，涵盖车体（Rover Body）、电子载荷（Payload）、太阳翼（Solar Panels）、温控加热块（Thermostat Heated Block）、车轮（Wheels）、坡道（Ramp）与耦合月面网格（Lunar Surface）。图源：[Siemens Simcenter / Maya HTT 客座博客 From Apollo to Artemis: How the digital twin is accelerating lunar rover development](https://blogs.sw.siemens.com/simcenter/accelerating-lunar-rover-development/)。*
 
 ### 4.3 异构网格热-结构耦合与光机热集成分析（STOP）闭环
 

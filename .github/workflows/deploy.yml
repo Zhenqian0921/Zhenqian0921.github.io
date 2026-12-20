@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Build static site
         run: npm run build
+      - name: Validate built site
+        run: python3 scripts/check-blog.py
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

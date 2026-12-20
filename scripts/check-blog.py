@@ -50,6 +50,8 @@ links.extend(("/", row["url"]) for row in index)
 for origin, href in links:
     u = urlsplit(urljoin(origin, href))
     if u.scheme or u.netloc:
+        if u.scheme in ("http", "https") and any(ch in unquote(href) for ch in "）。，；、》」】"):
+            issues.append((origin, "malformed external url", href))
         continue
     dest = unquote(u.path)
     if dest not in pages and not (root / dest.lstrip("/")).is_file():
@@ -69,6 +71,8 @@ if {urlsplit(item.text).path for item in feed.findall(".//item/link")} != posts:
     issues.append("RSS mismatch")
 if not posts or not any("#" in row["url"] for row in index):
     issues.append("Missing posts or section links")
+if not (root / "404.html").is_file():
+    issues.append("Missing 404.html")
 print(len(pages), "pages,", len(links), "references,", len(index), "search entries")
 for issue in issues:
     print(issue)

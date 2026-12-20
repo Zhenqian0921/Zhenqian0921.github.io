@@ -3,7 +3,7 @@ title: "GPU 光线追踪在航天器热分析中的应用"
 description: "辐射计算快了 34 倍，为什么整个算例只快了 10 倍？先看基准测试计时的范围，再用提交前检查表排查收敛问题。"
 pubDate: 2026-12-16
 seriesOrder: 2
-tags: ["GPU 光线追踪", "轨道辐射", "角系数", "排坑指南"]
+tags: ["Simcenter 3D SST", "辐射传热", "GPU 光线追踪", "排坑指南"]
 cover: "/images/sst-series/fig04_gpu_speedup_benchmark.png"
 coverAlt: "GPU 光线追踪实测加速比与建模范式演进对比图"
 readingMinutes: 16
@@ -81,7 +81,7 @@ $$Q_{ij} = \sigma A_i \mathcal{F}_{ij} \left( T_i^4 - T_j^4 \right)$$
 *图 2-1 Maya HTT 实测 GPU 光线追踪 vs. 传统 CPU 耗时与加速比对比（左：Models 1–4 灰体角系数最高 409× 及 Teapot 镜面/透射 122×；右：轨道光学相机与带机构运动整星的辐射核心提速 vs. 总耗时提速）。图源：专栏自绘，数据据 Maya HTT 官方博客与 NASA TFAWS 2023（TFAWS23-ID-6）*
 
 ![图 2-2 Simcenter 3D SST GPU 蒙特卡洛光线追踪验证算例（含半透明透射与镜面反射）](/images/sst-series/source/src_art02_gpu_raytracing_teapot.png)
-*图 2-2 Simcenter 3D SST GPU 蒙特卡洛光线追踪验证算例（茶壶模型）：同时存在半透明透射/反射层与镜面反射面时的精确空间辐射成像与热流传递结果。图源：Maya HTT 官方技术博客 The race to develop spacecraft faster, without compromise（https://www.mayahtt.com/blog/the-race-to-develop-spacecraft-faster-without-compromise/）*
+*图 2-2 Simcenter 3D SST GPU 蒙特卡洛光线追踪验证算例（茶壶模型）：同时存在半透明透射/反射层与镜面反射面时的精确空间辐射成像与热流传递结果。图源：[Maya HTT 官方技术博客 The race to develop spacecraft faster, without compromise](https://www.mayahtt.com/blog/the-race-to-develop-spacecraft-faster-without-compromise/)*
 
 ### 2.4 蒙特卡洛光追带来的两大物理精度提升
 
@@ -91,7 +91,7 @@ $$Q_{ij} = \sigma A_i \mathcal{F}_{ij} \left( T_i^4 - T_j^4 \right)$$
 2. **消除“围栏问题（Fence Problem）”**：当单元位于两个辐射腔体的 T 型交界处（T-junction）时，传统方法易引发辐射能量跨腔体“泄漏”进出模型；GPU 光追方法可有效规避该问题。
 
 ![图 2-3 传统均匀光照角系数法与蒙特卡洛光线追踪在 T 型交界围栏问题上的对比](/images/sst-series/source/src_art02_mc_fence_problem.png)
-*图 2-3 传统均匀光照角系数法（左）与蒙特卡洛光线追踪（右）在 T 型交界“围栏问题（Fence Problem）”上的物理机制对比：蒙特卡洛光追可准确截断遮挡阴影，阻断辐射能量跨腔体虚假泄漏。图源：Maya HTT 官方技术博客 The race to develop spacecraft faster, without compromise（https://www.mayahtt.com/blog/the-race-to-develop-spacecraft-faster-without-compromise/）*
+*图 2-3 传统均匀光照角系数法（左）与蒙特卡洛光线追踪（右）在 T 型交界“围栏问题（Fence Problem）”上的物理机制对比：蒙特卡洛光追可准确截断遮挡阴影，阻断辐射能量跨腔体虚假泄漏。图源：[Maya HTT 官方技术博客 The race to develop spacecraft faster, without compromise](https://www.mayahtt.com/blog/the-race-to-develop-spacecraft-faster-without-compromise/)*
 
 > **工程评注**：对比上述“相机”与“整星”算例可见，辐射模块提速 **34x / 15x**，而整算例总耗时提速为 **10x / 8x**。这符合阿姆达尔定律：当 GPU 把原本 9 小时以上的辐射计算压缩到 16～38 分钟后，导热矩阵组装、非辐射瞬态积分步长与磁盘 I/O 成为新的瓶颈。因此，整星瞬态提速需将 GPU 光追与下文介绍的**辐射面片（Radiation Patch）**、自动时间步长及周期收敛协同配置。
 

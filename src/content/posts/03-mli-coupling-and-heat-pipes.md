@@ -3,7 +3,7 @@ title: "MLI、热耦合与恒导热管的建模方法"
 description: "隔热层两侧、装配界面和热管各自承担哪一段热流？沿着传热路径检查等效发射率、界面连接和热管参数。"
 pubDate: 2026-12-17
 seriesOrder: 3
-tags: ["MLI 多层隔热", "热耦合", "恒导热管 CCHP", "组件建模"]
+tags: ["Simcenter 3D SST", "热管", "MLI 多层隔热", "热耦合"]
 cover: "/images/sst-series/fig09_cchp_honeycomb_case.png"
 coverAlt: "蜂窝板内嵌恒导热管传热路径与实测降温效果对比图"
 readingMinutes: 16
@@ -132,7 +132,7 @@ $$\sum_{i \in \text{evap}} G_i \left( T_i - T_{\text{vapor}} \right) = \sum_{j \
 4. **工作温区截断（`TMIN` / `TMAX`）**：当 $T_{\text{vapor}}$ 超出下限（冻结）或上限（干烧）时，蒸汽节点热导全部置零，热管自动退化为纯金属壳体导热。
 
 ![图 3-3 Simcenter 3D TMG 恒导热管（CCHP）底层蒸汽节点星型热网络官方原理图](/images/sst-series/source/src_art03_tmg_cchp_network.png)
-*图 3-3 Simcenter 3D TMG 恒导热管（CCHP）底层数学模型示意图：蒸发段吸热、吸液芯（Wick）毛细回流、冷凝段排热与全部壁面单元（Wall elements）汇聚至单一等温蒸汽节点（Vapor node）的星型热网络拓扑。图源：Maya HTT / Simcenter 3D TMG Theory 手册 Heat pipe modeling（https://help.mayahtt.com/tmg/topics/tmg_theory/heat_pipe_modeling.html）*
+*图 3-3 Simcenter 3D TMG 恒导热管（CCHP）底层数学模型示意图：蒸发段吸热、吸液芯（Wick）毛细回流、冷凝段排热与全部壁面单元（Wall elements）汇聚至单一等温蒸汽节点（Vapor node）的星型热网络拓扑。图源：[Maya HTT / Simcenter 3D TMG Theory 手册 Heat pipe modeling](https://help.mayahtt.com/tmg/topics/tmg_theory/heat_pipe_modeling.html)*
 
 下图展示了“单机—蜂窝板—嵌入式 CCHP—MLI/辐射面—深空”在 Simcenter 3D SST 中的完整热传递路径：
 
@@ -175,7 +175,7 @@ flowchart LR
 *图 3-4 蜂窝夹层板内嵌 8 段径向 1D 梁恒导热管（CCHP）+ Thermal Devices 传热路径与 125 W 电源单机蜂窝板实测峰值降温对比（178.24 °C → 65.38 °C，降幅 63.3%，逼近 ~53 °C 理想均温极限）及 Simcenter 3D ≥ 2406 版本提醒。图源：专栏自绘，数据据 Siemens Community / Maya HTT 基准算例与 TMG Theory*
 
 ![图 3-5 蜂窝夹层板内嵌星形布局恒导热管（CCHP）稳态温度场官方云图](/images/sst-series/source/src_art03_cchp_honeycomb_contour.png)
-*图 3-5 蜂窝夹层板内嵌星形布局恒导热管（CCHP）在 Simcenter 3D 中的稳态温度场云图（42.65–65.38 °C）：相较无热管基线（峰值 178.24 °C），热管网络将 125 W 中心热源高效均温并大幅压低峰值温度。图源：Maya HTT Simcenter 3D 知识库 How to model a constant conductance heat pipe（https://help.mayahtt.com/kb/topics/constant_conductance_heat_pipe.html）*
+*图 3-5 蜂窝夹层板内嵌星形布局恒导热管（CCHP）在 Simcenter 3D 中的稳态温度场云图（42.65–65.38 °C）：相较无热管基线（峰值 178.24 °C），热管网络将 125 W 中心热源高效均温并大幅压低峰值温度。图源：[Maya HTT Simcenter 3D 知识库 How to model a constant conductance heat pipe](https://help.mayahtt.com/kb/topics/constant_conductance_heat_pipe.html)*
 
 > **工程评注**：当设计升级为机械泵驱两相流体回路（MPFL）或环路热管（LHP），需要追踪两相热力学循环、气液沿程压降及蓄液器动态平衡时，单蒸汽节点的 1D 简化 CCHP 模型不再适用。正如 Siemens 官方博客（*How to cool a spacecraft with heat pipes*）所阐述的，此时应转向 Simcenter 3D 与 **Simcenter Amesim** 的 1D/3D 求解时联合仿真——其接口配置与验证方法将在本专栏 [从轨道数据中心看 1D/3D 联合仿真](/posts/05-1d-3d-cosim-orbital-datacenter/) 深入展开。
 

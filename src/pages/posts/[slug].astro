@@ -22,12 +22,24 @@ export async function getStaticPaths() {
 const { post, group, related, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+const modifiedStr = post.data.revisions.length > 0
+  ? post.data.revisions[0].date.toISOString().slice(0, 10)
+  : post.data.updatedDate?.toISOString().slice(0, 10);
 const hasSeries = Boolean(group);
 const epNum = post.data.seriesOrder ? String(post.data.seriesOrder).padStart(2, '0') : '';
 const epTotal = group ? String(group.members.length).padStart(2, '0') : '';
 ---
 
-<BaseLayout title={post.data.shortTitle || post.data.title} description={post.data.description} showProgress={true}>
+<BaseLayout
+  title={post.data.shortTitle || post.data.title}
+  description={post.data.description}
+  showProgress={true}
+  type="article"
+  image={post.data.cover}
+  imageAlt={post.data.coverAlt}
+  publishedTime={post.data.pubDate.toISOString()}
+  modifiedTime={modifiedStr}
+>
   <div class="shell">
     <header class="article-header">
       <a class="article-back" href="/">← INDEX</a>

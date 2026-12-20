@@ -3,7 +3,7 @@ title: "从轨道数据中心看 1D/3D 联合仿真"
 description: "散热器面积、回路流量和设备温度相互影响。借轨道数据中心与两相回路两个案例，讨论哪些问题适合交给一维系统模型。"
 pubDate: 2026-12-19
 seriesOrder: 5
-tags: ["1D/3D 联合仿真", "Simcenter Amesim", "轨道数据中心", "相变热管"]
+tags: ["Simcenter 3D SST", "热管", "1D/3D 联合仿真", "Simcenter Amesim"]
 cover: "/images/sst-series/fig13_orbital_datacenter_cosim.png"
 coverAlt: "轨道数据中心 SST + Amesim + HEEDS 多物理场联合仿真架构图"
 readingMinutes: 14
@@ -67,7 +67,7 @@ Maya HTT 团队选取“低轨比特币挖矿”作为基准案例，是因为�
 
 ![图 5-1 轨道数据中心 Simcenter Amesim 与 Simcenter 3D Thermal 1D/3D 双向联合仿真配置](/images/sst-series/source/src_art05_odc_1d3d_cosim_setup.png)
 
-*图 5-1：轨道数据中心 Simcenter Amesim（1D 太阳翼/DC-DC/蓄电池/电负载与分系统网络）与 Simcenter 3D Thermal（3D 整星结构与算力载荷热模型）的实时双向 1D/3D 联合仿真配置。图源：Siemens Simcenter 博客 Designing orbital data centers with confidence using Simcenter Amesim and 3D Thermal（https://blogs.sw.siemens.com/simcenter/designing-orbital-data-centers-with-confidence-using-simcenter-amesim-and-3d-thermal/）。*
+*图 5-1：轨道数据中心 Simcenter Amesim（1D 太阳翼/DC-DC/蓄电池/电负载与分系统网络）与 Simcenter 3D Thermal（3D 整星结构与算力载荷热模型）的实时双向 1D/3D 联合仿真配置。图源：[Siemens Simcenter 博客 Designing orbital data centers with confidence using Simcenter Amesim and 3D Thermal](https://blogs.sw.siemens.com/simcenter/designing-orbital-data-centers-with-confidence-using-simcenter-amesim-and-3d-thermal/)。*
 
 #### 第四步：Simcenter HEEDS 自动寻优与 Simcenter PhysicsAI 物理感知代理模型
 为提升算力收益而扩大计算节点，必然连锁牵动太阳翼面积、蓄电池容量与散热面面积的系统级权衡。团队引入 **Simcenter HEEDS** 实施流程集成与设计优化（PIDO / MDO），自动生成并求解多组卫星构型以搜索可行工作点与架构边界。随后，基于高保真 3D 热仿真数据集训练 **Simcenter PhysicsAI** 几何深度学习代理模型（数据驱动型 **降阶模型（ROM）**），在训练集覆盖的参数域内，新构型的三维热评估时间可**从分钟级压缩至数秒级**。
@@ -104,7 +104,7 @@ Maya HTT 团队选取“低轨比特币挖矿”作为基准案例，是因为�
 
 ![图 5-3 Simcenter Amesim 与 Simcenter 3D Thermal 求解期直接联合仿真接口示意](/images/sst-series/source/src_art05_heatpipe_1d3d_interface.png)
 
-*图 5-3：Simcenter Amesim 与 Simcenter 3D Thermal 求解期直接联合仿真接口示意：1D 流体回路模块经 `Interface to Simcenter 3D Thermal` 输出流体温度（`temp_fluid_wall`）与对流换热系数（`htc_fluid_wall`），并实时接收三维管壁对流区的壁面温度反馈（`T_wall`）。图源：Siemens Simcenter 博客 Co-simulation of a 3D spacecraft heat pipe with a 1D thermal control loop（https://blogs.sw.siemens.com/simcenter/heat-pipe-co-simulation/）。*
+*图 5-3：Simcenter Amesim 与 Simcenter 3D Thermal 求解期直接联合仿真接口示意：1D 流体回路模块经 `Interface to Simcenter 3D Thermal` 输出流体温度（`temp_fluid_wall`）与对流换热系数（`htc_fluid_wall`），并实时接收三维管壁对流区的壁面温度反馈（`T_wall`）。图源：[Siemens Simcenter 博客 Co-simulation of a 3D spacecraft heat pipe with a 1D thermal control loop](https://blogs.sw.siemens.com/simcenter/heat-pipe-co-simulation/)。*
 
 ### 3.3 从“等价基准校验”到“三维创新设计”的四步演进
 

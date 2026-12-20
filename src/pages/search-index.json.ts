@@ -11,13 +11,18 @@ function stripMarkdown(md: string): string {
     .trim();
 }
 
+const PAGE_URLS: Record<string, string> = {
+  glossary: '/glossary/',
+  'series-sst': '/series/simcenter-sst/',
+};
+
 export const GET: APIRoute = async () => {
   const posts = await getCollection('posts');
   const pages = await getCollection('pages');
   const entries = await Promise.all([...posts,...pages].map(async page=>{
     const {headings} = await render(page);
-    const url = page.collection==='posts' ? '/posts/'+page.id+'/' :
-      page.id==='glossary' ? '/glossary/' : '/series/simcenter-sst/';
+    const url = page.collection==='posts' ? '/posts/'+page.id+'/' : PAGE_URLS[page.id];
+    if (!url) throw Error('Unmapped page in search index: ' + page.id);
     const category = page.collection==='posts' ? '文章' : '资料';
     const raw = (page.body??'').replace(/```[\s\S]*?```/g,' ');
     const chunks=raw.split(/^#{2,3}\s+.*$/gm);
