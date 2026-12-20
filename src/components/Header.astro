@@ -8,88 +8,64 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { href: '/', label: '首页' },
-  { href: '/series/simcenter-sst/', label: 'SST 专栏' },
-  { href: '/glossary/', label: '术语表' },
-  { href: '/about/', label: '关于' },
+  { href: '/series/simcenter-sst/', label: 'SST' },
+  { href: '/glossary/', label: 'GLOSSARY' },
+  { href: '/about/', label: 'ABOUT' },
 ];
 
 function isActive(href: string, path: string): boolean {
-  if (href === '/') return path === '/' || path === '';
   return path.startsWith(href);
 }
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="/favicon.svg" alt="" width="30" height="30" />
-      <span>
-        {SITE.title}
-        <span class="brand-sub">{SITE.enTitle}</span>
-      </span>
-    </a>
+  <div class="shell">
+    <div class="header-row">
+      <a class="site-brand" href="/">
+        <span class="site-brand-dot" aria-hidden="true"></span>
+        <span>{SITE.enTitle}</span>
+      </a>
 
-    <nav class="nav-links" id="site-nav" aria-label="主导航">
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class:list={['nav-link', { active: isActive(item.href, currentPath) }]}
+      <nav class="header-nav" aria-label="主导航">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[{ active: isActive(item.href, currentPath) }]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+
+        <div class="header-tools">
+          <button
+            type="button"
+            class="header-action-btn"
+            id="open-search-btn"
+            aria-label="站内搜索"
+            title="搜索 (Ctrl+K)"
           >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+            <span>SEARCH</span>
+          </button>
 
-    <div class="header-actions">
-      <button
-        type="button"
-        class="icon-btn"
-        id="open-search-btn"
-        aria-label="站内搜索"
-        title="站内搜索 (Ctrl+K)"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <span>搜索</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-
-      <button
-        type="button"
-        class="icon-btn"
-        id="theme-toggle-btn"
-        aria-label="切换深浅色主题"
-        title="切换深浅色主题"
-      >
-        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        class="icon-btn mobile-menu-btn"
-        id="mobile-menu-btn"
-        aria-label="打开菜单"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
+          <button
+            type="button"
+            class="header-action-btn"
+            id="theme-toggle-btn"
+            aria-label="切换明暗主题"
+            title="切换明暗主题"
+          >
+            <span class="theme-label-dark">LIGHT</span>
+            <span class="theme-label-light">DARK</span>
+          </button>
+        </div>
+      </nav>
     </div>
   </div>
 </header>
 
 <style>
-  html[data-theme="dark"] .icon-moon { display: none; }
-  html:not([data-theme="dark"]) .icon-sun { display: none; }
+  html[data-theme="dark"] .theme-label-light { display: none; }
+  html:not([data-theme="dark"]) .theme-label-dark { display: none; }
 </style>

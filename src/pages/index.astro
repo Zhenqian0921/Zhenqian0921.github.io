@@ -9,136 +9,129 @@ const posts = (await getCollection('posts')).sort(
 
 const totalWords = posts.reduce((acc, p) => acc + (p.data.wordCount ?? 0), 0);
 const totalFigs = posts.reduce((acc, p) => acc + (p.data.figureCount ?? 0), 0) + 1;
-const wordsWan = (totalWords / 10000).toFixed(1);
+const wordsK = (totalWords / 1000).toFixed(1);
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-badge">
-          <span class="hero-badge-dot"></span>
-          <span>Spacecraft Thermal · Multiphysics CAE · Orbital Simulation</span>
-        </div>
-        <h1>{SITE.title}</h1>
-        <p class="hero-lead">
-          聚焦航天器轨道热分析、Simcenter 3D Space Systems Thermal（TMG）、GPU 光追辐射、光机热耦合（STOP）、1D/3D 系统级联合仿真与工程自动化实践。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/posts/01-overview-and-selection/">
-            从第 1 篇开始阅读 →
-          </a>
-          <a class="btn btn-secondary" href="/series/simcenter-sst/">
-            查看 SST 专栏路线图
-          </a>
-          <a class="btn btn-secondary" href="/glossary/">
-            统一术语表
-          </a>
-        </div>
+  <div class="shell">
+    <section class="mission-intro">
+      <svg class="orbital-horizon" viewBox="0 0 680 44" fill="none" aria-hidden="true">
+        <line x1="0" y1="36" x2="680" y2="36" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
+        <path d="M 0 36 Q 310 -8 680 20" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+        <circle cx="518" cy="14.5" r="2.8" fill="currentColor" />
+        <circle cx="518" cy="14.5" r="7" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" />
+        <line x1="518" y1="22" x2="518" y2="36" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 2" />
+        <text x="534" y="9" fill="currentColor" fill-opacity="0.52" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.5">LEO // 550 KM</text>
+      </svg>
+
+      <div class="mission-kicker mono-label">
+        <span>{SITE.author} // {SITE.enTitle}</span>
+        <span class="mission-status">
+          <span class="mission-status-led" aria-hidden="true"></span>
+          <span>SERIES 01 · NOMINAL</span>
+        </span>
       </div>
 
-      <aside class="author-card">
-        <div class="author-head">
-          <div class="author-avatar">LZ</div>
-          <div>
-            <div class="author-name">{SITE.author}</div>
-            <div class="author-role">{SITE.authorRole}</div>
-          </div>
-        </div>
-        <p class="author-bio">
-          记录卫星轨道热环境、多物理场仿真工作流与开源工程工具实践。所有系列文章坚持「一手原厂文献精译 + 理论手册与社区排坑互证 + 工程落地评注」。
-        </p>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <span class="stat-val">{posts.length} 篇</span>
-            <span class="stat-lbl">深度长文</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-val">{totalFigs} 张</span>
-            <span class="stat-lbl">高清工程图</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-val">{wordsWan} 万</span>
-            <span class="stat-lbl">累计字数</span>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
+      <h1 class="mission-title">{SITE.title}</h1>
+      <p class="mission-desc">
+        专注航天器轨道热分析、Simcenter 3D Space Systems Thermal（TMG）、GPU 光追辐射、光机热耦合（STOP）、1D/3D 系统级联仿与工程自动化。坚持一手原厂文献精译、底层理论互证与实战排坑记录。
+      </p>
 
-  <section class="section">
-    <div class="container">
-      <div class="series-banner">
-        <div class="series-banner-img">
-          <img
-            src="/images/sst-series/fig00_series_roadmap.png"
-            alt="Simcenter 3D Space Systems Thermal 深度译注专栏第一期全景路线图"
-            class="zoomable-img"
-            loading="eager"
-          />
-        </div>
-        <div>
-          <span class="series-kicker">Featured Series · 第一期已完结</span>
-          <h2>{SITE.series.name}</h2>
-          <p>
-            系统整合 Maya HTT、Siemens Simcenter、NASA TFAWS / ICES、ESA ESTEW 与官方社区实战排坑经验，从商业航天选型、GPU 光追辐射、MLI/热管组件建模，一路打通到月火深空、1D/3D 联仿、ROM 降阶与 Python 自动化。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/series/simcenter-sst/">进入专栏总览</a>
-            <a class="btn btn-secondary" href="/glossary/">查阅 88 条术语规范</a>
-          </div>
-        </div>
+      <div class="mission-links">
+        <a class="sx-btn" href="/posts/01-overview-and-selection/">READ EP.01 →</a>
+        <a class="sx-btn sx-btn-ghost" href="/series/simcenter-sst/">SERIES OVERVIEW</a>
+        <a class="sx-btn sx-btn-ghost" href="/glossary/">GLOSSARY</a>
+      </div>
+    </section>
+
+    <section class="telemetry-strip" aria-label="站点数据">
+      <div class="telemetry-cell">
+        <span class="telemetry-val">{String(posts.length).padStart(2, '0')}</span>
+        <span class="telemetry-key">ARTICLES</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-val">{totalFigs}</span>
+        <span class="telemetry-key">TECH PLATES</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-val">{wordsK}K</span>
+        <span class="telemetry-key">WORDS</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-val">SST · S01</span>
+        <span class="telemetry-key">ACTIVE TRACK</span>
+      </div>
+    </section>
+
+    <section class="index-section">
+      <div class="index-section-head">
+        <span class="mono-label">SIMCENTER 3D SST // SERIES 01</span>
+        <a class="index-section-more" href="/series/simcenter-sst/">ALL 06 →</a>
       </div>
 
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">第一期连载文章（01 – 06）</h2>
-          <p class="section-desc">点击任意文章阅读完整译注、交互公式、Mermaid 流程图与高清可缩放图表</p>
-        </div>
-      </div>
-
-      <div class="posts-grid">
+      <ul class="chiri-list">
         {
           posts.map((post) => (
-            <a class="post-card" href={`/posts/${post.id}/`}>
-              <div class="post-thumb">
-                {post.data.cover && (
-                  <img
-                    src={post.data.cover}
-                    alt={post.data.coverAlt ?? post.data.title}
-                    loading="lazy"
-                  />
-                )}
-              </div>
-              <div class="post-body">
-                <div class="post-meta-row">
-                  {post.data.seriesOrder && (
-                    <span class="post-ep-inline">
-                      EP {String(post.data.seriesOrder).padStart(2, '0')}
-                    </span>
-                  )}
-                  <span>{post.data.pubDate.toISOString().slice(0, 10)}</span>
-                  <span>·</span>
-                  <span>约 {post.data.readingMinutes ?? 12} 分钟</span>
-                  {post.data.figureCount && (
-                    <>
-                      <span>·</span>
-                      <span>{post.data.figureCount} 图</span>
-                    </>
-                  )}
+            <li>
+              <a href={`/posts/${post.id}/`}>
+                <div class="chiri-row">
+                  <span class="chiri-index">
+                    {String(post.data.seriesOrder ?? 0).padStart(2, '0')}
+                  </span>
+                  <p class="chiri-title">{post.data.shortTitle}</p>
+                  <div class="chiri-divider" aria-hidden="true" />
+                  <p class="chiri-date">{post.data.pubDate.toISOString().slice(0, 10)}</p>
                 </div>
-                <h3 class="post-card-title">{post.data.shortTitle}</h3>
-                <p class="post-card-desc">{post.data.description}</p>
-                <div class="tag-list">
-                  {post.data.tags.slice(0, 3).map((tag) => (
-                    <span class="tag">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </a>
+              </a>
+            </li>
           ))
         }
+      </ul>
+    </section>
+
+    <section class="index-section">
+      <div class="index-section-head">
+        <span class="mono-label">REFERENCE &amp; ARCHITECTURE</span>
+        <span class="mono-label">CLICK PLATE TO ZOOM</span>
       </div>
-    </div>
-  </section>
+
+      <ul class="chiri-list">
+        <li>
+          <a href="/series/simcenter-sst/">
+            <div class="chiri-row">
+              <span class="chiri-index">R1</span>
+              <p class="chiri-title">Simcenter 3D SST 第一期专栏全景路线与原始文献索引</p>
+              <div class="chiri-divider" aria-hidden="true" />
+              <p class="chiri-date">INDEX</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="/glossary/">
+            <div class="chiri-row">
+              <span class="chiri-index">R2</span>
+              <p class="chiri-title">航天热控与 SST 统一中英术语表（88 条 · 支持即时检索）</p>
+              <div class="chiri-divider" aria-hidden="true" />
+              <p class="chiri-date">GLOSSARY</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <div class="roadmap-plate">
+        <div class="roadmap-plate-bar mono-label">
+          <span>PLATE 00 // SERIES 01 ROADMAP</span>
+          <span>300 DPI</span>
+        </div>
+        <div class="roadmap-plate-img">
+          <img
+            src="/images/sst-series/fig00_series_roadmap.png"
+            alt="Simcenter 3D Space Systems Thermal 第一期 6 篇深度专栏全景路线图"
+            class="zoomable-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

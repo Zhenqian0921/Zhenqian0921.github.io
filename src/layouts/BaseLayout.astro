@@ -19,12 +19,12 @@ const {
   showProgress = false,
 } = Astro.props;
 
-const pageTitle = title ? `${title} | ${SITE.title}` : SITE.fullTitle;
+const pageTitle = title ? `${title} — ${SITE.enTitle}` : SITE.fullTitle;
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={SITE.lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,22 +47,24 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
       (function () {
         try {
           var saved = localStorage.getItem('aerocae-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>
   </head>
   <body>
     {showProgress && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
-    <Header currentPath={Astro.url.pathname} />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <div class="gradient-mask" aria-hidden="true"></div>
+    <div class="page-root">
+      <Header currentPath={Astro.url.pathname} />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
     <SearchModal />
     <Lightbox />
     <script src="../scripts/enhance.ts"></script>

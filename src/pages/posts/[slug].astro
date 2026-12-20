@@ -13,135 +13,113 @@ export async function getStaticPaths() {
       post,
       prevPost: index > 0 ? posts[index - 1] : null,
       nextPost: index < posts.length - 1 ? posts[index + 1] : null,
-      allPosts: posts,
     },
   }));
 }
 
-const { post, prevPost, nextPost, allPosts } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+const epNum = String(post.data.seriesOrder ?? 1).padStart(2, '0');
+const epTotal = String(post.data.seriesTotal ?? 6).padStart(2, '0');
 ---
 
 <BaseLayout title={post.data.shortTitle} description={post.data.description} showProgress={true}>
-  <header class="article-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="/">首页</a>
-        <span>/</span>
-        <a href="/series/simcenter-sst/">SST 第一期专栏</a>
-        <span>/</span>
-        <span>第 {post.data.seriesOrder} 篇</span>
-      </nav>
+  {
+    tocHeadings.length > 0 && (
+      <aside class="chiri-toc" aria-label="文章目录">
+        <div class="chiri-toc-head">OUTLINE // EP.{epNum}</div>
+        <ul class="chiri-toc-list">
+          <li class="chiri-toc-item depth-2">
+            <a href="#">↑ TOP</a>
+          </li>
+          {tocHeadings.map((h) => (
+            <li class={`chiri-toc-item depth-${h.depth}`}>
+              <a href={`#${h.slug}`} title={h.text}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )
+  }
+
+  <div class="shell">
+    <header class="article-header">
+      <a class="article-back" href="/">← INDEX</a>
+
+      <div class="article-ep-line mono-label">
+        <span>SIMCENTER 3D SST · SERIES 01</span>
+        <span>//</span>
+        <span>EPISODE {epNum} OF {epTotal}</span>
+      </div>
+
+      <h1 class="article-h1">{post.data.title}</h1>
+      <p class="article-summary">{post.data.description}</p>
+
+      <div class="article-meta-bar">
+        <span>{SITE.author.toUpperCase()}</span>
+        <span>{dateStr}</span>
+        {post.data.wordCount && <span>{post.data.wordCount.toLocaleString()} WORDS</span>}
+        {post.data.readingMinutes && <span>{post.data.readingMinutes} MIN READ</span>}
+        {post.data.figureCount && <span>{String(post.data.figureCount).padStart(2, '0')} PLATES</span>}
+      </div>
 
       {
-        post.data.series && (
-          <div class="article-ep-pill">
-            <span>{post.data.series}</span>
-            <span>·</span>
-            <span>第 {post.data.seriesOrder}/{post.data.seriesTotal ?? 6} 篇</span>
+        post.data.tags.length > 0 && (
+          <div class="tag-row">
+            {post.data.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
           </div>
         )
       }
+    </header>
 
-      <h1 class="article-title">{post.data.title}</h1>
-      <p class="article-subtitle">{post.data.description}</p>
+    {
+      tocHeadings.length > 0 && (
+        <details class="mobile-toc">
+          <summary>OUTLINE ({tocHeadings.length} SECTIONS)</summary>
+          <ul>
+            {tocHeadings.map((h) => (
+              <li style={h.depth === 3 ? 'padding-left: 1rem;' : ''}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
 
-      <div class="article-meta">
-        <span>作者：{SITE.author}</span>
-        <span>发布：{dateStr}</span>
-        {post.data.wordCount && <span>约 {post.data.wordCount.toLocaleString()} 字</span>}
-        {post.data.readingMinutes && <span>预计阅读 {post.data.readingMinutes} 分钟</span>}
-        {post.data.figureCount && <span>{post.data.figureCount} 张高清配图（点击放大）</span>}
-      </div>
-
-      <div class="tag-list">
-        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
-    </div>
-  </header>
-
-  <div class="container article-layout">
-    <article class="article-main">
-      {
-        tocHeadings.length > 0 && (
-          <details class="mobile-toc">
-            <summary>文章目录（{tocHeadings.length} 节）</summary>
-            <ul>
-              {tocHeadings.map((h) => (
-                <li style={h.depth === 3 ? 'padding-left: 14px;' : ''}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )
-      }
-
-      <div class="prose">
-        <Content />
-      </div>
-
-      <nav class="series-nav" aria-label="上下篇导航">
-        {
-          prevPost ? (
-            <a class="series-nav-card prev" href={`/posts/${prevPost.id}/`}>
-              <span class="series-nav-dir">← 上一篇（第 {prevPost.data.seriesOrder} 篇）</span>
-              <span class="series-nav-title">{prevPost.data.shortTitle}</span>
-            </a>
-          ) : (
-            <a class="series-nav-card prev" href="/series/simcenter-sst/">
-              <span class="series-nav-dir">← 返回专栏总览</span>
-              <span class="series-nav-title">Simcenter 3D SST 第一期学习路线图</span>
-            </a>
-          )
-        }
-        {
-          nextPost ? (
-            <a class="series-nav-card next" href={`/posts/${nextPost.id}/`}>
-              <span class="series-nav-dir">下一篇（第 {nextPost.data.seriesOrder} 篇） →</span>
-              <span class="series-nav-title">{nextPost.data.shortTitle}</span>
-            </a>
-          ) : (
-            <a class="series-nav-card next" href="/glossary/">
-              <span class="series-nav-dir">专栏配套工具 →</span>
-              <span class="series-nav-title">查阅全系列统一中英术语表</span>
-            </a>
-          )
-        }
-      </nav>
+    <article class="prose">
+      <Content />
     </article>
 
-    <aside class="toc-sidebar" aria-label="文章目录">
-      <div class="toc-title">目录大纲</div>
-      <ul class="toc-list">
-        {
-          tocHeadings.map((h) => (
-            <li class={`toc-item depth-${h.depth}`}>
-              <a href={`#${h.slug}`}>{h.text}</a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="toc-title" style="margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);">
-        同系列快速跳转
-      </div>
-      <ul class="toc-list">
-        {
-          allPosts.map((item) => (
-            <li class="toc-item depth-2">
-              <a
-                href={`/posts/${item.id}/`}
-                class:list={[{ active: item.id === post.id }]}
-              >
-                {String(item.data.seriesOrder).padStart(2, '0')}. {item.data.shortTitle}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </aside>
+    <nav class="series-nav" aria-label="上下篇导航">
+      {
+        prevPost ? (
+          <a class="series-nav-link prev" href={`/posts/${prevPost.id}/`}>
+            <span class="series-nav-dir">← PREV · EP.{String(prevPost.data.seriesOrder).padStart(2, '0')}</span>
+            <span class="series-nav-title">{prevPost.data.shortTitle}</span>
+          </a>
+        ) : (
+          <a class="series-nav-link prev" href="/series/simcenter-sst/">
+            <span class="series-nav-dir">← SERIES OVERVIEW</span>
+            <span class="series-nav-title">Simcenter 3D SST 第一期专栏路线</span>
+          </a>
+        )
+      }
+      {
+        nextPost ? (
+          <a class="series-nav-link next" href={`/posts/${nextPost.id}/`}>
+            <span class="series-nav-dir">NEXT · EP.{String(nextPost.data.seriesOrder).padStart(2, '0')} →</span>
+            <span class="series-nav-title">{nextPost.data.shortTitle}</span>
+          </a>
+        ) : (
+          <a class="series-nav-link next" href="/glossary/">
+            <span class="series-nav-dir">REFERENCE →</span>
+            <span class="series-nav-title">查阅全系列统一中英术语表</span>
+          </a>
+        )
+      }
+    </nav>
   </div>
 </BaseLayout>

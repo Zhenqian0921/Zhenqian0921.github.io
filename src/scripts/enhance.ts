@@ -32,6 +32,16 @@ async function renderMermaidDiagrams(theme: 'dark' | 'light') {
     startOnLoad: false,
     securityLevel: 'loose',
     theme: theme === 'dark' ? 'dark' : 'neutral',
+    themeVariables:
+      theme === 'dark'
+        ? {
+            background: '#0a0b0e',
+            primaryColor: '#14171f',
+            primaryBorderColor: '#4b5563',
+            primaryTextColor: '#e5e7eb',
+            lineColor: '#9ca3af',
+          }
+        : undefined,
     fontFamily:
       '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif',
   });
@@ -102,14 +112,14 @@ function setupProseEnhancements() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-code-btn';
-    btn.textContent = '复制代码';
+    btn.textContent = 'COPY';
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        btn.textContent = '已复制 ✓';
-        setTimeout(() => (btn.textContent = '复制代码'), 1600);
+        btn.textContent = 'COPIED';
+        setTimeout(() => (btn.textContent = 'COPY'), 1600);
       } catch {
-        btn.textContent = '复制失败';
+        btn.textContent = 'ERR';
       }
     });
     wrap.appendChild(btn);
@@ -205,7 +215,7 @@ function setupLightbox() {
 }
 
 function setupTocScrollSpy() {
-  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-sidebar a'));
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.chiri-toc a[href^="#"]'));
   if (!tocLinks.length) return;
 
   const headingEls = tocLinks
