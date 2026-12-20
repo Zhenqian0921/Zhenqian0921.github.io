@@ -8,18 +8,35 @@ interface SearchEntry {
   body: string;
 }
 
+type ThemePref = 'auto' | 'light' | 'dark';
+
+function getSystemTheme(): 'dark' | 'light' {
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+}
+
+function getThemePref(): ThemePref {
+  const pref = document.documentElement.getAttribute('data-theme-pref');
+  return pref === 'light' || pref === 'dark' ? pref : 'auto';
+}
+
 function getTheme(): 'dark' | 'light' {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
-function setTheme(theme: 'dark' | 'light') {
-  document.documentElement.setAttribute('data-theme', theme);
-  try {
-    localStorage.setItem('aerocae-theme', theme);
-  } catch {
-    // ignore storage errors
+function applyThemePref(pref: ThemePref, persist = true) {
+  const resolved = pref === 'auto' ? getSystemTheme() : pref;
+  document.documentElement.setAttribute('data-theme-pref', pref);
+  document.documentElement.setAttribute('data-theme', resolved);
+  if (persist) {
+    try {
+      localStorage.setItem('aerocae-theme-pref', pref);
+    } catch {
+      // ignore storage errors
+    }
   }
-  renderMermaidDiagrams(theme);
+  renderMermaidDiagrams(resolved);
 }
 
 async function renderMermaidDiagrams(theme: 'dark' | 'light') {
@@ -65,8 +82,25 @@ async function renderMermaidDiagrams(theme: 'dark' | 'light') {
 function setupThemeAndMenu() {
   const themeBtn = document.getElementById('theme-toggle-btn');
   themeBtn?.addEventListener('click', () => {
-    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    const cur = getThemePref();
+    const next: ThemePref = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+    applyThemePref(next, true);
   });
+
+  // Live sync when OS system color scheme changes while in AUTO mode
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemChange = () => {
+      if (getThemePref() === 'auto') {
+        applyThemePref('auto', false);
+      }
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onSystemChange);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(onSystemChange);
+    }
+  }
 
   const menuBtn = document.getElementById('mobile-menu-btn');
   const nav = document.getElementById('site-nav');

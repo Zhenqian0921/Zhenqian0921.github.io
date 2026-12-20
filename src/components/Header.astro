@@ -53,11 +53,12 @@ function isActive(href: string, path: string): boolean {
             type="button"
             class="header-action-btn"
             id="theme-toggle-btn"
-            aria-label="切换明暗主题"
-            title="切换明暗主题"
+            aria-label="切换主题模式（自动跟随系统 / 浅色 / 深色）"
+            title="点击切换：AUTO（跟随系统）→ LIGHT → DARK"
           >
-            <span class="theme-label-dark">LIGHT</span>
-            <span class="theme-label-light">DARK</span>
+            <span class="theme-label-auto">AUTO</span>
+            <span class="theme-label-light">LIGHT</span>
+            <span class="theme-label-dark">DARK</span>
           </button>
         </div>
       </nav>
@@ -66,6 +67,19 @@ function isActive(href: string, path: string): boolean {
 </header>
 
 <style>
-  html[data-theme="dark"] .theme-label-light { display: none; }
-  html:not([data-theme="dark"]) .theme-label-dark { display: none; }
+  .theme-label-auto,
+  .theme-label-light,
+  .theme-label-dark {
+    display: none;
+  }
+  html[data-theme-pref="auto"] .theme-label-auto,
+  html:not([data-theme-pref]) .theme-label-auto {
+    display: inline;
+  }
+  html[data-theme-pref="light"] .theme-label-light {
+    display: inline;
+  }
+  html[data-theme-pref="dark"] .theme-label-dark {
+    display: inline;
+  }
 </style>
