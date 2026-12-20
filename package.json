@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "admin": "node admin/start.mjs",
+    "admin:links": "node --use-env-proxy admin/links.mjs",
     "admin:test": "node --test admin/test.mjs",
     "sync": "node scripts/sync-sst-series.mjs",
     "dev": "astro dev",

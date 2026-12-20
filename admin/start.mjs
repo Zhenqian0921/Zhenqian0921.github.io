@@ -1,3 +1,5 @@
+import {execFile} from 'node:child_process';
+import {statSync} from 'node:fs';
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -19,3 +21,12 @@ if(existsSync(path('.admin-data/production.json'))){
   refresh();
   setInterval(refresh,30*60*1000).unref();
 }
+
+function review(){
+  const stamp=statSync(path('.admin-data/links.json'),{throwIfNoEntry:false})?.mtimeMs||0;
+  if(Date.now()-stamp>7*86400000)execFile(process.execPath,['--use-env-proxy',path('admin/links.mjs')],{windowsHide:true,timeout:360000},err=>{
+    if(err)console.warn('参考链接复查未完成。');
+  });
+}
+review();
+setInterval(review,86400000).unref();

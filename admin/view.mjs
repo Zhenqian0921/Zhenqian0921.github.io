@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import edge from '../src/config/collector.json' with {type:'json'};
 import {workspace} from './editor.mjs';
 import {today,states} from './store.mjs';
@@ -135,6 +136,15 @@ export function view({rows:history,topics,days,scope,drafts,synced},articles,q){
     ${body}</main></div>`);
 }
 
+function linkStatus(){
+  let data;
+  try{data=JSON.parse(readFileSync(new URL('../.admin-data/links.json',import.meta.url),'utf8'));}
+  catch{return card('参考链接','<p>尚无报告，可执行 npm run admin:links。</p>');}
+  const issues=data.rows.filter(r=>r.state!=='可达');
+  return card('参考链接 · '+h(new Date(data.date).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'})),
+    '<p>检查 '+data.rows.length+' 个白名单 HTTPS 链接。跳转、拒绝访问或超时需要复核，不能直接判定为失效。</p>'+
+    (issues.map(r=>`<a class="item" href="${h(r.url)}" target="_blank" rel="noreferrer"><small>${h(r.source)}</small><b>${h(r.host)}</b><span>${h(r.code)} · ${h(r.state)}</span></a>`).join('')||'<p>此次检查未发现异常。</p>'));
+}
 function weekly(history,articles,upcoming){
   const recent=history.filter(r=>r.day>=today(-6));
   const previous=history.filter(r=>r.day<today(-6)&&r.day>=today(-13));
@@ -149,6 +159,8 @@ function weekly(history,articles,upcoming){
   const metadata=articles.filter(a=>!a.title||!a.description||articles.some(b=>b.id!==a.id&&b.title===a.title));
   for(const a of stale)advice.push('超过 180 天未修订 · '+a.title);
   for(const a of metadata)advice.push('请复查标题或摘要 · '+a.title);
+  const spotlight=articles.find(a=>a.url===hits[0]?.[0]||a.markdown===hits[0]?.[0]);
+  if(spotlight?.tags.length&&sum(content(recent))>=10)advice.push('候选选题 · 用一个最小算例验证「'+spotlight.tags[0]+'」的适用范围，附输入数据和误差对照。');
   if(!recent.length)advice.push('当前来源暂无数据。请先确认采集与同步状态，暂不判断内容趋势。');
   if(broken)advice.push('出现 '+broken+' 次未匹配请求，建议复查站内链接和旧地址。');
   if(gaps.length)advice.push('有 '+sum(gaps)+' 次搜索或工具未命中，建议补充常用术语和同义词。');
@@ -158,5 +170,5 @@ function weekly(history,articles,upcoming){
   return card('滚动七日 · '+today(-6)+' 至 '+today(),'<p>含今天；与此前七天对照。根据已同步记录自动生成，按当前来源独立统计。</p>')+
     metrics([['本期内容请求',sum(content(recent))],['前期内容请求',sum(content(previous))],['本期 AI 类',sum(ai)],['检索缺口',sum(gaps)]])+
     card('检索与维护', '<p>近期搜索引擎来源页面 '+sum(recent.filter(r=>r.ref==='搜索引擎'&&r.action==='页面'))+' 次 · 标题或摘要待复查 '+metadata.length+' 篇 · 超过 180 天未更新 '+stale.length+' 篇</p>')+card('编辑建议',advice.map(a=>'<p>'+h(a)+'</p>').join(''))+
-    card('文章热度',ranked(content(recent).filter(r=>titles[r.path]),'path',titles));
+    card('文章热度',ranked(content(recent).filter(r=>titles[r.path]),'path',titles))+linkStatus();
 }
