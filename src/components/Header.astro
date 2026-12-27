@@ -20,12 +20,12 @@ function isActive(href: string, path: string): boolean {
 }
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { "cover-header": currentPath === "/" }]}>
   <div class="shell">
     <div class="header-row">
       <a class="site-brand" href="/">
-        <span class="site-brand-dot" aria-hidden="true"></span>
-        <span>{SITE.title}</span>
+        {currentPath === "/" && <span class="mark-dock" aria-hidden="true"></span>}
+        <img src={currentPath === "/" ? "/zq/name-en.svg" : "/zq/signature-horizontal.svg"} alt={SITE.title} />
       </a>
 
       <nav class="header-nav" aria-label="主导航">

@@ -6,22 +6,32 @@ import {library} from '../lib/library';
 const {posts}=await library();
 const picks=posts.filter(p=>p.data.featured).slice(0,3);
 ---
-<BaseLayout><div class="shell notebook">
+<BaseLayout>
+<div class="cover">
+  <picture>
+    <source media="(max-width: 600px)" srcset="/zq/mobile.svg" />
+    <img src="/zq/desktop.svg" alt="" fetchpriority="high" />
+  </picture>
+  <div class="mark-origin" aria-hidden="true">
+    <img src="/zq/mark.svg" alt="" class="flying-mark" />
+  </div>
+  <div class="cover-caption">
+    <h1><img src="/zq/name-cn.svg" alt="刘振乾" /></h1>
+    <a href="#featured" aria-label="前往精选文章">精选文章 <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+<div class="shell notebook home">
 <section class="mission-intro">
-<svg class="orbital-horizon" viewBox="0 0 680 44" fill="none" aria-hidden="true">
-        <line x1="0" y1="36" x2="680" y2="36" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
-        <path d="M 0 36 Q 310 -8 680 20" stroke="currentColor" stroke-opacity="0.42" stroke-width="1" />
-        <circle cx="518" cy="14.5" r="2.6" fill="currentColor" />
-        <circle cx="518" cy="14.5" r="6.8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
-        <line x1="518" y1="22" x2="518" y2="36" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="2 2" />
-      </svg>
-<div class="mission-kicker mono-label">ENGINEERING NOTES &amp; ESSAYS</div>
-<h1 class="mission-title">Liu Zhenqian</h1>
+<div class="mission-kicker zq-caption">ENGINEERING NOTES &amp; ESSAYS</div>
 <p class="mission-desc">我关注航天器设计、工程仿真和人工智能。这里记录建模时遇到的问题、可以动手复现的小实验，以及阅读和生活中的一些想法。</p>
 <div class="mission-links"><a href="/now/">近况 ↗</a><a href="/tags/">按标签阅读</a><a href="/rss.xml">订阅 RSS</a></div>
 </section>
-<section><h2>精选文章</h2><Entries posts={picks} summary/></section>
+<section id="featured"><h2>精选文章</h2><Entries posts={picks} summary/></section>
 <section id="writing"><h2>近期更新 <a href="/archive/">全部 {posts.length} 篇 →</a></h2><Entries posts={posts.slice(0,5)}/></section>
 <section><h2>专题专栏 <a href="/series/">全部专栏 →</a></h2><Collections/></section>
 <section><h2>个人项目 <a href="/projects/">代码与附件 →</a></h2><p>下载实验脚本和计算结果，或查看这个博客的源代码。</p></section>
 </div></BaseLayout>
+
+<script>
+  import '../scripts/cover-mark';
+</script>

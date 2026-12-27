@@ -1,51 +1,48 @@
-/* ==========================================================================
-   Liu Zhenqian Personal Blog — Astro Chiri × SpaceX Minimalist Design System
-   Monochrome precision, single-column Chiri rhythm, SpaceX obsidian void,
-   wide-tracked aerospace telemetry labels, hairline rules, zero SaaS clutter.
-   ========================================================================== */
+@import "./brand.css";
 
 :root {
-  --content-width: 44rem; /* ~704px: Chiri narrow lane tuned for CJK + engineering tables */
-  --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  --content-width: 44rem;
+  --sans: var(--zq-font);
+  --mono: var(--zq-data);
   --serif: Georgia, "Songti SC", "Noto Serif SC", "Times New Roman", serif;
-  --mono: "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace, Consolas, monospace;
+
 
   --fs-xs: 0.72rem;
   --fs-s: 0.8125rem;
   --fs-m: 0.96rem;
   --fs-l: 1.125rem;
 
-  /* Light Mode (Mission Blueprint Paper) */
-  --bg: #ffffff;
-  --bg-surface: #f7f7f8;
+  /* Light Mode (Frost) */
+  --bg: var(--zq-frost);
+  --bg-surface: #fff;
   --bg-hover: rgba(0, 0, 0, 0.035);
-  --text-primary: rgba(0, 0, 0, 0.9);
-  --text-secondary: rgba(0, 0, 0, 0.5);
+  --text-primary: var(--zq-carbon);
+  --text-secondary: var(--zq-basalt);
   --text-tertiary: rgba(0, 0, 0, 0.28);
   --border: rgba(0, 0, 0, 0.11);
   --border-strong: rgba(0, 0, 0, 0.24);
   --selection: rgba(0, 0, 0, 0.1);
   --code-bg: rgba(0, 0, 0, 0.035);
-  --invert-bg: #0a0a0c;
-  --invert-text: #ffffff;
+  --invert-bg: var(--zq-carbon);
+  --invert-text: var(--zq-frost);
   --radius: 2px;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  /* Dark Mode (SpaceX Obsidian Void) */
-  --bg: #000000;
-  --bg-surface: #0a0b0e;
+  /* Dark Mode (Carbon) */
+  --bg: var(--zq-carbon);
+  --bg-surface: var(--zq-graphite);
   --bg-hover: rgba(255, 255, 255, 0.045);
-  --text-primary: rgba(255, 255, 255, 0.92);
-  --text-secondary: rgba(255, 255, 255, 0.48);
+  --text-primary: var(--zq-frost);
+  --text-secondary: var(--zq-titanium);
   --text-tertiary: rgba(255, 255, 255, 0.24);
   --border: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.28);
   --selection: rgba(255, 255, 255, 0.16);
   --code-bg: rgba(255, 255, 255, 0.045);
-  --invert-bg: #ffffff;
-  --invert-text: #000000;
+  --invert-bg: var(--zq-frost);
+  --invert-text: var(--zq-carbon);
 }
 
 html[data-theme="light"] {
@@ -55,18 +52,18 @@ html[data-theme="light"] {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
     color-scheme: dark;
-    --bg: #000000;
-    --bg-surface: #0a0b0e;
+    --bg: var(--zq-carbon);
+    --bg-surface: var(--zq-graphite);
     --bg-hover: rgba(255, 255, 255, 0.045);
-    --text-primary: rgba(255, 255, 255, 0.92);
-    --text-secondary: rgba(255, 255, 255, 0.48);
+    --text-primary: var(--zq-frost);
+    --text-secondary: var(--zq-titanium);
     --text-tertiary: rgba(255, 255, 255, 0.24);
     --border: rgba(255, 255, 255, 0.12);
     --border-strong: rgba(255, 255, 255, 0.28);
     --selection: rgba(255, 255, 255, 0.16);
     --code-bg: rgba(255, 255, 255, 0.045);
-    --invert-bg: #ffffff;
-    --invert-text: #000000;
+    --invert-bg: var(--zq-frost);
+    --invert-text: var(--zq-carbon);
   }
 }
 
@@ -176,7 +173,7 @@ html[data-theme="dark"] .astro-code span {
 }
 
 /* ==========================================================================
-   Header — Ultra-Minimal Chiri × SpaceX Navigation
+   Header — Navigation
    ========================================================================== */
 .site-header {
   padding: 2.75rem 0 2.25rem;
@@ -193,26 +190,9 @@ html[data-theme="dark"] .astro-code span {
   border-bottom: 1px solid var(--border);
 }
 
-.site-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.site-brand-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--text-primary);
-  display: inline-block;
-  flex-shrink: 0;
-}
+.site-brand { display: flex; padding-block: 10px; }
+.site-brand img { width: 220px; height: auto; }
+html[data-theme="light"] .site-header:not(.cover-header) .site-brand img { filter: invert(1); }
 
 .header-nav {
   display: flex;
@@ -264,37 +244,9 @@ html[data-theme="dark"] .astro-code span {
 }
 
 /* ==========================================================================
-   Homepage — SpaceX Orbital Minimalism + Chiri PostList
+   Homepage — Homepage
    ========================================================================== */
-.mission-intro {
-  padding: 2rem 0 3.25rem;
-  position: relative;
-}
-
-.orbital-horizon {
-  width: 100%;
-  height: 44px;
-  margin-bottom: 1.5rem;
-  display: block;
-  overflow: visible;
-}
-
-.mission-kicker {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.15rem;
-}
-
-.mission-title {
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: var(--text-primary);
-}
+.mission-kicker { margin-bottom: 1rem; color: var(--text-secondary); }
 
 .mission-desc {
   margin: 0 0 1.6rem;
@@ -1069,8 +1021,6 @@ html[data-theme="dark"] .lightbox-stage[data-kind="svg"] {
 }
 
 /* Editorial pages and reading tools */
-html:not([data-theme="dark"]) { --text-secondary: #62656a; }
-html[data-theme="dark"] { --text-secondary: #a7a8aa; }
 .header-row, .header-nav, .footer-links { flex-wrap: wrap; }
 .header-nav a, .header-action-btn { font-size: .84rem; letter-spacing: .04em; }
 .header-nav a, .header-action-btn, .mission-links a { padding-block: .5rem; }
@@ -1082,7 +1032,7 @@ html[data-theme="dark"] { --text-secondary: #a7a8aa; }
   max-width: 39rem;
   overflow-wrap: anywhere;
 }
-.notebook h1:not(.mission-title) { font-size: clamp(1.55rem,4vw,2rem); margin: 1rem 0; }
+.notebook h1 { font-size: clamp(1.55rem,4vw,2rem); margin: 1rem 0; }
 .notebook section h2, .afterword h2 {
   font-size: 1.08rem;
   font-weight: 600;
@@ -1159,3 +1109,99 @@ html[data-theme="dark"] { --text-secondary: #a7a8aa; }
 .chiri-toc { opacity: 1; }
 .notebook > .mobile-toc { margin-top: 2rem; }
 .prose > blockquote:first-child { font-size: .88rem; line-height: 1.8; }
+
+/* The two cover compositions retain their own horizon and metallic mark. */
+body:has(.cover) .gradient-mask { display: none; }
+.cover-header, .cover {
+  background: black;
+  --text-primary: var(--zq-frost);
+  --text-secondary: #d6d8da;
+}
+.cover-header { padding: 0; }
+.cover-header .shell, .home {
+  max-width: 90rem;
+  padding-inline: min(var(--zq-gutter), 5.625rem);
+}
+.cover-header .header-row { padding: 10px 0 0; border: none; }
+.cover-header .site-brand img { width: clamp(165px, 16vw, 240px); }
+.cover-header .header-nav { gap: clamp(1rem, 2.5vw, 3rem); }
+.cover { position: relative; color: var(--zq-frost); }
+.cover picture img { display: block; width: 100%; aspect-ratio: 1920/965; }
+.cover-caption {
+  position: absolute;
+  inset: auto max(var(--zq-gutter), calc(50% - 39.375rem)) 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cover-caption h1 { margin: 0; }
+.cover-caption img { display: block; width: clamp(110px, 13vw, 192px); }
+.cover-caption a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .4rem 1rem;
+  border: 1px solid #ffffff80;
+  background: #101113aa;
+  color: inherit;
+  font-size: .875rem;
+}
+.cover-caption a:hover { color: var(--zq-carbon); background: var(--zq-frost); }
+.cover-caption span { font-size: 1.3rem; }
+.home.notebook { padding-top: clamp(2rem, 4vw, 4rem); }
+.home .mission-desc { font-size: 1rem; }
+@media (min-width: 960px) {
+  .home { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 24px; }
+  .home .mission-intro { grid-column: 1/5; grid-row: 1/5; }
+  .home > section:not(.mission-intro) { grid-column: 6/-1; margin: 0 0 3rem; }
+  .home h2 { margin-top: 0; }
+}
+@media (max-width: 680px) {
+  .cover-header .header-nav { gap: .4rem; }
+  .cover-header .header-row { justify-content: center; }
+  .cover-header .site-brand img { width: 185px; }
+}
+@media (max-width: 600px) {
+  .cover picture img { aspect-ratio: 1080/1540; }
+  .cover-caption { bottom: 10%; }
+  .cover-caption img { width: 28vw; }
+  .cover-caption a { gap: .5rem; padding: .25rem .7rem; }
+}
+
+/* Match the original SVG transforms in the two cover viewBoxes. */
+.mark-origin {
+  position: absolute;
+  left: 34%;
+  top: 6.3254%;
+  width: 29%;
+  aspect-ratio: 715 / 464.35597;
+  pointer-events: none;
+}
+.flying-mark {
+  display: block;
+  width: 100%;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 41;
+}
+@media (max-width: 600px) {
+  .mark-origin { left: 13.2%; top: 12.1247%; width: 69.2%; }
+}
+.cover-header {
+  position: sticky;
+  top: 0;
+  padding-bottom: 10px;
+}
+.cover-header .site-brand { position: relative; align-items: center; min-height: 42px; padding: 0 76px 0 0; }
+.mark-dock { position: absolute; left: 0; width: 64px; aspect-ratio: 715 / 464.35597; }
+.cover-header .site-brand img { transform: translateX(var(--name-offset, 0px)); }
+
+@media (max-width: 800px) {
+  .cover-header .header-row { flex-direction: column-reverse; align-items: stretch; gap: 4px; }
+  .cover-header .header-nav { justify-content: space-between; gap: .4rem; }
+  .cover-header .site-brand img { width: min(185px, 55vw); }
+  html:has(.cover-header) { scroll-padding-top: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.cover) { scroll-behavior: auto; }
+}

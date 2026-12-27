@@ -1,0 +1,18 @@
+:root {
+  --zq-carbon: #101113;
+  --zq-graphite: #282B2E;
+  --zq-basalt: #55595D;
+  --zq-titanium: #ACB0B3;
+  --zq-frost: #F5F6F6;
+  --zq-font: Arial, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --zq-data: Consolas, "SFMono-Regular", monospace;
+  --zq-gutter: 6.25vw;
+  --zq-space: 8px;
+  --zq-tilt: -27deg;
+}
+.zq-body{font:400 16px/1.75 var(--zq-font);color:var(--zq-carbon);background:var(--zq-frost)}
+.zq-heading{font:500 clamp(32px,4.25vw,68px)/1.18 var(--zq-font);letter-spacing:-.025em}
+.zq-caption{font:400 13px/1.5 var(--zq-data);letter-spacing:.06em}
+.zq-signature{width:clamp(220px,24vw,440px);height:auto;display:block}
+.zq-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-inline:var(--zq-gutter)}
+@media(max-width:760px){:root{--zq-gutter:6.1vw}.zq-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
